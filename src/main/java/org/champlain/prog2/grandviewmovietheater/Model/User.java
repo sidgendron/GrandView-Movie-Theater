@@ -15,12 +15,6 @@ public class User {
      * The unique ID assigned to the user.
      */
     private final int aUserId;
-
-    /**
-     * The username used to identify the user.
-     */
-    private String aUsername;
-
     /**
      * The user's email address.
      */
@@ -35,13 +29,11 @@ public class User {
      * Creates a user with the provided information.
      *
      * @param pUserId the user's unique ID
-     * @param pUsername the user's username
      * @param pEmail the user's email address
      * @param pPassword the user's password
      * @throws IllegalArgumentException if the ID or any other value is invalid
      */
-    public User(int pUserId, String pUsername,
-                String pEmail, String pPassword) {
+    public User(int pUserId,String pEmail, String pPassword) {
 
         if (pUserId <= 0) {
             throw new IllegalArgumentException(
@@ -49,7 +41,7 @@ public class User {
         }
 
         this.aUserId = pUserId;
-        this.setUsername(pUsername);
+
         this.setEmail(pEmail);
         this.setPassword(pPassword);
     }
@@ -62,32 +54,6 @@ public class User {
     public int getUserId() {
         return this.aUserId;
     }
-
-    /**
-     * Gets the user's username.
-     *
-     * @return the user's username
-     */
-    public String getUsername() {
-        return this.aUsername;
-    }
-
-    /**
-     * Updates the user's username.
-     *
-     * @param pUsername the new username
-     * @throws IllegalArgumentException if the username is null or blank
-     */
-    public void setUsername(String pUsername) {
-
-        if (pUsername == null || pUsername.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Username cannot be empty.");
-        }
-
-        this.aUsername = pUsername;
-    }
-
     /**
      * Gets the user's email address.
      *

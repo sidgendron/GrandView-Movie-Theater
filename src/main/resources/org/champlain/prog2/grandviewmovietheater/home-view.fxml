@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
@@ -11,7 +12,7 @@
 
 <!--Author: Sydney Gendron-->
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="661.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="529.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox prefHeight="58.0" prefWidth="650.0" style="-fx-background-color: #1c1b1f;">
          <children>
@@ -53,60 +54,19 @@
             <Insets bottom="15.0" left="20.0" />
          </VBox.margin>
       </Label>
-      <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="25.0">
-         <children>
-            <ImageView fx:id="aMovie1" fitHeight="190.0" fitWidth="125.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/movie1.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="aMovie2" fitHeight="188.0" fitWidth="132.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/movie2.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="aMovie3" fitHeight="188.0" fitWidth="126.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/movie3.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="aMovie4" fitHeight="193.0" fitWidth="126.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/movie4.png" />
-               </image>
-            </ImageView>
-         </children>
-         <padding>
-            <Insets bottom="25.0" />
-         </padding>
-      </HBox>
-      <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="25.0">
-         <children>
-            <ImageView fx:id="aMovie5" fitHeight="185.0" fitWidth="134.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/movie5.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="aMovie6" fitHeight="186.0" fitWidth="123.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/movie6.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="aMovie7" fitHeight="190.0" fitWidth="125.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/movie7.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="aMovie8" fitHeight="206.0" fitWidth="124.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/movie8.png" />
-               </image>
-            </ImageView>
-         </children>
-      </HBox>
+      <ListView fx:id="aMovieListView" prefHeight="309.0" prefWidth="650.0">
+         <VBox.margin>
+            <Insets bottom="15.0" left="30.0" right="30.0" />
+         </VBox.margin>
+      </ListView>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="25.0">
          <children>
-            <Button fx:id="aAddButton" mnemonicParsing="false" onAction="#onAddButtonClick" prefHeight="42.0" prefWidth="121.0" style="-fx-background-color: #940011;" text="Add" textFill="WHITE" visible="false">
+            <Button fx:id="aAddButton" mnemonicParsing="false" onAction="#onAddButtonClick" prefHeight="42.0" prefWidth="121.0" style="-fx-background-color: #940011;" text="Add" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="aDeleteButton" mnemonicParsing="false" onAction="#onDeleteButtonClick" prefHeight="42.0" prefWidth="121.0" style="-fx-background-color: #1c1b1f;" text="Delete" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>

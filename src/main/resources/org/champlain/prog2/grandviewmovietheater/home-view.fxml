@@ -10,6 +10,7 @@
 <?import javafx.scene.text.Font?>
 
 <!--Author: Sydney Gendron-->
+
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="661.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox prefHeight="58.0" prefWidth="650.0" style="-fx-background-color: #1c1b1f;">
@@ -103,18 +104,20 @@
             </ImageView>
          </children>
       </HBox>
-      <VBox alignment="CENTER" prefHeight="127.0" prefWidth="650.0">
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="25.0">
          <children>
+            <Button fx:id="aAddButton" mnemonicParsing="false" onAction="#onAddButtonClick" prefHeight="42.0" prefWidth="121.0" style="-fx-background-color: #940011;" text="Add" textFill="WHITE" visible="false">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
             <Button fx:id="aCloseButton" mnemonicParsing="false" onAction="#onCloseButtonClick" prefHeight="42.0" prefWidth="121.0" style="-fx-background-color: #1c1b1f;" text="Close" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
             </Button>
          </children>
-         <VBox.margin>
-            <Insets top="25.0" />
-         </VBox.margin>
-      </VBox>
+      </HBox>
    </children>
    <padding>
       <Insets bottom="20.0" />

@@ -120,13 +120,13 @@
                         <Font name="Franklin Gothic Medium" size="18.0" />
                      </font>
                   </Label>
-                  <Label prefHeight="22.0" prefWidth="343.0" style="-fx-font-size: 13px; -fx-text-fill: #777777;" text="Note that prices may vary based on demand, date and time." GridPane.columnSpan="2" GridPane.rowIndex="4" />
+                  <Label prefHeight="22.0" prefWidth="343.0" style="-fx-font-size: 13px; -fx-text-fill: #777777;" text="Note that prices may vary." GridPane.columnSpan="2" GridPane.rowIndex="4" />
                   <Label prefHeight="18.0" prefWidth="404.0" style="-fx-font-family: System; -fx-font-weight: Bold; -fx-font-size: 18;" text="Tickets" GridPane.rowIndex="3">
                      <font>
                         <Font name="Franklin Gothic Medium" size="18.0" />
                      </font>
                   </Label>
-                  <Text fx:id="aScreeningDateAndTimeText" strokeType="OUTSIDE" strokeWidth="0.0" text="2026-11-20, from 4:23:00 PM to 5:42:00 PM" wrappingWidth="282.94766998291016" GridPane.rowIndex="1" />
+                  <Text fx:id="aScreeningDateAndTimeText" strokeType="OUTSIDE" strokeWidth="0.0" text="November 20 2026, from 4:23 PM to 5:42 PM" wrappingWidth="282.94766998291016" GridPane.rowIndex="1" />
                </children>
             </GridPane>
          </children>

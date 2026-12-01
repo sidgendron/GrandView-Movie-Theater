@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="600.0" prefWidth="650.0" spacing="0"
+      xmlns="http://javafx.com/javafx/27.0.1.1"
+      xmlns:fx="http://javafx.com/fxml/1">
+
+    <HBox alignment="CENTER_LEFT" prefHeight="75" spacing="12"
+          style="-fx-background-color: #171717;">
+
+        <padding>
+            <Insets left="20" right="20"/>
+        </padding>
+
+        <ImageView fitHeight="55.0" fitWidth="65.0"
+                   pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@Images/logo.png"/>
+            </image>
+        </ImageView>
+
+        <Label text="GrandView Theatre" textFill="WHITE">
+            <font>
+                <Font name="Bernard MT Condensed" size="35.0"/>
+            </font>
+        </Label>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label style="-fx-font-weight: bold;"
+               text="MANAGER" textFill="WHITE"/>
+
+    </HBox>
+
+    <VBox alignment="TOP_CENTER" spacing="12"
+          style="-fx-background-color: #F7F7F7;"
+          VBox.vgrow="ALWAYS">
+
+        <padding>
+            <Insets bottom="15" left="30" right="30" top="18"/>
+        </padding>
+
+        <Label text="Manage Screenings"
+               style="-fx-font-size: 25px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #171717;"/>
+
+        <Label text="Select a movie and browse its scheduled screenings."
+               style="-fx-font-size: 12px;
+                      -fx-text-fill: #777777;"/>
+
+        <ComboBox fx:id="movieComboBox"
+                  maxWidth="Infinity"
+                  prefHeight="35"
+                  promptText="Select a movie..."/>
+
+        <HBox spacing="12" VBox.vgrow="ALWAYS">
+
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+
+                <Label text="Scheduled Dates"
+                       style="-fx-font-size: 14px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #171717;"/>
+
+                <ListView fx:id="dateListView"
+                          prefHeight="170"
+                          VBox.vgrow="ALWAYS"/>
+
+            </VBox>
+
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+
+                <Label text="Showtimes"
+                       style="-fx-font-size: 14px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #171717;"/>
+
+                <ListView fx:id="timeListView"
+                          prefHeight="170"
+                          VBox.vgrow="ALWAYS"/>
+
+            </VBox>
+
+        </HBox>
+
+        <VBox spacing="7"
+              style="-fx-background-color: white;
+                     -fx-border-color: #DDDDDD;
+                     -fx-background-radius: 8;
+                     -fx-border-radius: 8;">
+
+            <padding>
+                <Insets bottom="10" left="15" right="15" top="10"/>
+            </padding>
+
+            <Label text="Screening Details"
+                   style="-fx-font-size: 16px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #171717;"/>
+
+            <Label fx:id="movieDetailsLabel"
+                   text="Movie:"
+                   style="-fx-text-fill: #555555;"/>
+
+            <Label fx:id="dateDetailsLabel"
+                   text="Date:"
+                   style="-fx-text-fill: #555555;"/>
+
+            <Label fx:id="timeDetailsLabel"
+                   text="Time:"
+                   style="-fx-text-fill: #555555;"/>
+
+            <Label fx:id="roomDetailsLabel"
+                   text="Screening Room:"
+                   style="-fx-text-fill: #555555;"/>
+
+            <HBox spacing="10">
+
+                <Button fx:id="modifyScreeningButton"
+                        text="Modify"
+                        prefHeight="32"
+                        prefWidth="100"
+                        disable="true"
+                        style="-fx-background-color: #811F32;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 5;"/>
+
+                <Button fx:id="deleteScreeningButton"
+                        text="Delete"
+                        prefHeight="32"
+                        prefWidth="100"
+                        disable="true"
+                        style="-fx-background-color: #171717;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 5;"/>
+
+            </HBox>
+
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+
+            <Button fx:id="backButton"
+                    text="Back"
+                    prefHeight="38"
+                    prefWidth="100"
+                    style="-fx-background-color: #171717;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 5;"/>
+
+            <Button fx:id="addScreeningButton"
+                    text="+ Add Screening"
+                    prefHeight="38"
+                    prefWidth="145"
+                    style="-fx-background-color: #811F32;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 5;"/>
+
+        </HBox>
+
+    </VBox>
+
+</VBox>

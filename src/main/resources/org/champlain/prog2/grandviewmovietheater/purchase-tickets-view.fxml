@@ -16,7 +16,7 @@
 <!--Author: Sydney Gendron-->
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="538.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.champlain.prog2.grandviewmovietheater.PurchaseTicketsController">
+      fx:controller="org.champlain.prog2.grandviewmovietheater.Controllers.PurchaseTicketsController">
    <children>
       <HBox prefHeight="58.0" prefWidth="650.0" style="-fx-background-color: #1c1b1f;">
          <children>

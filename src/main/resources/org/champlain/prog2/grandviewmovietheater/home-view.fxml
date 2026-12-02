@@ -13,7 +13,7 @@
 <!--Author: Sydney Gendron-->
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="529.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.champlain.prog2.grandviewmovietheater.HomeController">
+      fx:controller="org.champlain.prog2.grandviewmovietheater.Controllers.HomeController">
    <children>
       <HBox prefHeight="58.0" prefWidth="650.0" style="-fx-background-color: #1c1b1f;">
          <children>

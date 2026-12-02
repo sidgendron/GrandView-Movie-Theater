@@ -61,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                org.champlain.prog2.grandviewmovietheater/org.champlain.prog2.grandviewmovietheater.HelloApplication
+                                org.champlain.prog2.grandviewmovietheater/org.champlain.prog2.grandviewmovietheater.GrandViewApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

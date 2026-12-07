@@ -6,4 +6,6 @@ module org.champlain.prog2.grandviewmovietheater {
 
     opens org.champlain.prog2.grandviewmovietheater to javafx.fxml;
     exports org.champlain.prog2.grandviewmovietheater;
+    opens org.champlain.prog2.grandviewmovietheater.Model to javafx.fxml;
+    exports org.champlain.prog2.grandviewmovietheater.Model;
 }

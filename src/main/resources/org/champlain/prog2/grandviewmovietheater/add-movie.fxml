@@ -12,16 +12,19 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="600.0" prefWidth="650.0" spacing="0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="600.0" prefWidth="650.0" spacing="0"
+      xmlns="http://javafx.com/javafx/27.0.1.1"
+      xmlns:fx="http://javafx.com/fxml/1">
 
-
-    <HBox alignment="CENTER_LEFT" prefHeight="63.0" prefWidth="650.0" spacing="12" style="-fx-background-color: #171717;">
+    <HBox alignment="CENTER_LEFT" prefHeight="63.0" prefWidth="650.0"
+          spacing="12" style="-fx-background-color: #171717;">
 
         <padding>
             <Insets left="20" right="20" />
         </padding>
 
-        <ImageView fitHeight="40.0" fitWidth="74.0" pickOnBounds="true" preserveRatio="true">
+        <ImageView fitHeight="40.0" fitWidth="74.0"
+                   pickOnBounds="true" preserveRatio="true">
             <image>
                 <Image url="@Images/logo.png" />
             </image>
@@ -43,95 +46,151 @@
 
     </HBox>
 
-
-    <VBox alignment="TOP_CENTER" prefHeight="570.0" prefWidth="650.0" spacing="10" style="-fx-background-color: #F7F7F7;" VBox.vgrow="ALWAYS">
+    <VBox alignment="TOP_CENTER" prefHeight="570.0" prefWidth="650.0"
+          spacing="10" style="-fx-background-color: #F7F7F7;"
+          VBox.vgrow="ALWAYS">
 
         <padding>
             <Insets bottom="12" left="25" right="25" top="15" />
         </padding>
 
-        <Label style="-fx-font-size: 25px;                       -fx-font-weight: bold;                       -fx-text-fill: #171717;" text="Add a New Movie" textFill="#791414" />
+        <Label text="Add a New Movie"
+               style="-fx-font-size: 25px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #171717;" />
 
-
-        <VBox maxWidth="550" spacing="9" style="-fx-background-color: white;                      -fx-background-radius: 10;                      -fx-border-color: #E5DADD;                      -fx-border-radius: 10;">
+        <VBox maxWidth="550" spacing="9"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 10;
+                     -fx-border-color: #E5DADD;
+                     -fx-border-radius: 10;">
 
             <padding>
                 <Insets bottom="14" left="20" right="20" top="14" />
             </padding>
 
-            <Label style="-fx-font-size: 14px;                           -fx-font-weight: bold;" text="Movie Information" />
-
+            <Label text="Movie Information"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;" />
 
             <HBox spacing="12">
 
                 <VBox spacing="4" HBox.hgrow="ALWAYS">
                     <Label text="Movie ID" />
-                    <TextField fx:id="movieIdField" prefHeight="34" promptText="Movie ID" />
+                    <TextField fx:id="movieIdField"
+                               prefHeight="34"
+                               promptText="Movie ID" />
                 </VBox>
 
                 <VBox spacing="4" HBox.hgrow="ALWAYS">
                     <Label text="Movie Title" />
-                    <TextField fx:id="titleField" prefHeight="34" promptText="Enter movie title" />
+                    <TextField fx:id="titleField"
+                               prefHeight="34"
+                               promptText="Enter movie title" />
                 </VBox>
 
             </HBox>
-
 
             <HBox spacing="12">
 
                 <VBox spacing="4" HBox.hgrow="ALWAYS">
                     <Label text="Genre" />
-                    <TextField fx:id="genreField" prefHeight="34" promptText="Genre" />
+                    <TextField fx:id="genreField"
+                               prefHeight="34"
+                               promptText="Genre" />
                 </VBox>
 
                 <VBox spacing="4" HBox.hgrow="ALWAYS">
                     <Label text="Language" />
-                    <TextField fx:id="languageField" prefHeight="34" promptText="Language" />
+                    <TextField fx:id="languageField"
+                               prefHeight="34"
+                               promptText="Language" />
                 </VBox>
 
                 <VBox spacing="4" HBox.hgrow="ALWAYS">
                     <Label text="Length" />
-                    <TextField fx:id="lengthField" prefHeight="34" promptText="e.g. 60min" />
+                    <TextField fx:id="lengthField"
+                               prefHeight="34"
+                               promptText="e.g. 60min" />
                 </VBox>
 
             </HBox>
 
-
             <Label text="Description" />
 
-            <TextArea fx:id="descriptionArea" prefHeight="65" promptText="Write a short description of the movie..." wrapText="true" />
+            <TextArea fx:id="descriptionArea"
+                      prefHeight="65"
+                      promptText="Write a short description of the movie..."
+                      wrapText="true" />
 
+            <Label text="Movie Poster"
+                   style="-fx-font-weight: bold;
+                          -fx-text-fill: #811F32;" />
 
-            <Label style="-fx-font-weight: bold;                           -fx-text-fill: #811F32;" text="Movie Poster" />
-
-            <HBox alignment="CENTER_LEFT" spacing="18" style="-fx-background-color: #FAF6F7;                          -fx-background-radius: 8;">
+            <HBox alignment="CENTER_LEFT" spacing="18"
+                  style="-fx-background-color: #FAF6F7;
+                         -fx-background-radius: 8;">
 
                 <padding>
                     <Insets bottom="10" left="12" right="12" top="10" />
                 </padding>
 
-                <ImageView fx:id="movieImageView" fitHeight="105" fitWidth="85" pickOnBounds="true" preserveRatio="true" />
+                <ImageView fx:id="movieImageView"
+                           fitHeight="105"
+                           fitWidth="85"
+                           pickOnBounds="true"
+                           preserveRatio="true" />
 
                 <VBox spacing="7">
-                    <Label style="-fx-font-weight: bold;" text="Add a movie poster" />
 
-                    <Label style="-fx-font-size: 11px;                                   -fx-text-fill: #777777;" text="Choose an image from your computer." />
+                    <Label text="Add a movie poster"
+                           style="-fx-font-weight: bold;" />
 
-                    <Button fx:id="chooseImageButton" prefHeight="32" style="-fx-background-color: #171717;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;                                    -fx-background-radius: 5;" text="Choose Image" />
+                    <Label text="Choose an image from your computer."
+                           style="-fx-font-size: 11px;
+                                  -fx-text-fill: #777777;" />
+
+                    <Button fx:id="chooseImageButton"
+                            text="Choose Image"
+                            prefHeight="32"
+                            style="-fx-background-color: #171717;
+                                   -fx-text-fill: white;
+                                   -fx-font-weight: bold;
+                                   -fx-background-radius: 5;" />
+
                 </VBox>
 
             </HBox>
 
-
             <HBox spacing="12">
 
-                <Button fx:id="addMovieButton" maxWidth="Infinity" prefHeight="40" style="-fx-background-color: #811F32;                                -fx-text-fill: white;                                -fx-font-weight: bold;                                -fx-background-radius: 5;" text="Add Movie" HBox.hgrow="ALWAYS" />
+                <Button fx:id="backButton"
+                        text="Back"
+                        maxWidth="Infinity"
+                        prefHeight="40"
+                        HBox.hgrow="ALWAYS"
+                        style="-fx-background-color: #171717;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 5;" />
+
+                <Button fx:id="addMovieButton"
+                        text="Add Movie"
+                        maxWidth="Infinity"
+                        prefHeight="40"
+                        HBox.hgrow="ALWAYS"
+                        style="-fx-background-color: #811F32;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 5;" />
 
             </HBox>
 
         </VBox>
 
-        <Label style="-fx-font-size: 11px;                       -fx-text-fill: #777777;" text="Keep your movie collection up to date for customers." />
+        <Label text="Keep your movie collection up to date for customers."
+               style="-fx-font-size: 11px;
+                      -fx-text-fill: #777777;" />
 
     </VBox>
 

@@ -36,6 +36,12 @@ public class HomeController {
     @FXML
     private Button aCloseButton;
 
+    private MovieList aMovieList;
+
+    private boolean aIsManager;
+
+    private User aUser;
+
     @FXML
     public void initialize() {
         this.aMovieListView.setOnMouseClicked(event -> {
@@ -57,8 +63,34 @@ public class HomeController {
     }
 
     @FXML
-    public void setHome() {
+    public void setHome(User pUser) {
+        this.aUser = pUser;
+        managerView(this.aUser);
         displayMovies();
+    }
+
+    private boolean isManager(User pUser) {
+        return pUser.getType() = "Manager";
+    }
+
+    public User getUserLoggedIn() {
+        return this.aUser;
+    }
+
+    private void managerView(User pUser) {
+        if (isManager(pUser)) {
+            this.aInformationLabel.setText("Double click on a movie to view and edit its details.");
+            this.aAddButton.setVisible(true);
+            this.aDeleteButton.setVisible(true);
+        } else {
+            this.aInformationLabel.setText("Our list of currently available movies!");
+            this.aAddButton.setVisible(false);
+            this.aDeleteButton.setVisible(false);
+        }
+    }
+
+    private void displayMovies() {
+        this.aMovieListView.setItems(this.aMovieList.getMovies());
     }
 
     @FXML
@@ -66,7 +98,7 @@ public class HomeController {
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("movie-details.fxml"));
         Parent view = fxmlLoader.load();
         MovieDetailsController controller = fxmlLoader.getController();
-        controller.setMovieDetails(pMovie);
+        controller.setMovieDetails(pMovie, this.aUser);
         Scene nextScene = new Scene(view, 500, 500);
         Stage nextStage = new Stage();
         nextStage.setScene(nextScene);
@@ -75,15 +107,32 @@ public class HomeController {
         nextStage.initOwner(this.aMovieListView.getScene().getWindow());
         nextStage.showAndWait();
 
+        this.aUser = controller.getUserLoggedIn();
+        this.managerView(this.aUser);
         this.aMovieListView.refresh();
+    }
+
+    @FXML
+    protected void onLogOutButtonClick() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("loginmanager.fxml"));
+        Parent view = fxmlLoader.load();
+        LoginManagerController controller = fxmlLoader.getController();
+        Scene nextScene = new Scene(view, 500, 500);
+        Stage nextStage = new Stage();
+        nextStage.setScene(nextScene);
+        nextStage.setTitle("Login");
+        nextStage.initModality(Modality.WINDOW_MODAL);
+        nextStage.initOwner(this.aMovieListView.getScene().getWindow());
+        nextStage.showAndWait();
+
+        this.aUser = controller.getUserLoggedIn();
+        this.managerView(this.aUser);
     }
 
     @FXML
     protected void onAddButtonClick(ActionEvent pEvent) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("managemovies.fxml"));
         Parent view = fxmlLoader.load();
-        ManageMoviesController controller = fxmlLoader.getController();
-        controller.setManageMovies();
         Scene nextScene = new Scene(view, 500, 500);
         Stage nextStage = new Stage();
         nextStage.setScene(nextScene);
@@ -95,16 +144,12 @@ public class HomeController {
         this.aMovieListView.refresh();
     }
 
-    protected void displayMovies() {
-        this.aMovieListView.setItems(this.a?.getMovies());
-    }
-
     @FXML
     protected void onDeleteButtonClick() {
         Movie selected = this.aMovieListView.getSelectionModel().getSelectedItem();
 
         if (selected != null) {
-            this.a?.removeMovie(selected);
+            this.aMovieList.removeMovie(selected);
         } else {
             Alert selectionError = new Alert(Alert.AlertType.ERROR, "Please choose a movie first.");
             selectionError.showAndWait();

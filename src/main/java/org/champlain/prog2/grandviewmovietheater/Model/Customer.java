@@ -19,18 +19,17 @@ public class Customer extends User {
      * Creates a customer with the provided information.
      *
      * @param pUserId the customer's unique ID
-     * @param pUsername the customer's username
      * @param pEmail the customer's email address
      * @param pPassword the customer's password
      * @param pPhoneNumber the customer's phone number
      * @throws IllegalArgumentException if the phone number is invalid
      */
-    public Customer(int pUserId, String pUsername,
+    public Customer(int pUserId,
                     String pEmail, String pPassword,
                     String pPhoneNumber) {
 
         // Initialize the inherited User attributes.
-        super(pUserId, pUsername, pEmail, pPassword);
+        super(pUserId, pEmail, pPassword);
 
         this.setPhoneNumber(pPhoneNumber);
     }

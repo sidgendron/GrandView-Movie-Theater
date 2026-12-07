@@ -14,7 +14,7 @@ import java.util.List;
 public class ScreeningRoom {
 
     /**
-     * Identifies the room by number, same as Screening Room ID
+     * Identifies the room by number, same as Screening Room ID.
      */
     private final int aRoomNumber;
 
@@ -22,9 +22,10 @@ public class ScreeningRoom {
      * Creates a screening room.
      *
      * @param pRoomNumber the room number
-     ** @throws IllegalArgumentException if the room number is not between 1 and 5
+     * @throws IllegalArgumentException if the room number is not between 1 and 5
      */
     public ScreeningRoom(int pRoomNumber) {
+
         if (pRoomNumber < 1 || pRoomNumber > 5) {
             throw new IllegalArgumentException(
                     "Room number must be between 1 and 5.");
@@ -48,6 +49,7 @@ public class ScreeningRoom {
      * @param pScreening the screening being scheduled
      * @param pScreenings the list of existing screenings
      * @return true if there is no overlapping screening in this room
+     * @throws IllegalArgumentException if the screening or list is null
      */
     public boolean isAvailable(
             Screening pScreening, List<Screening> pScreenings) {
@@ -57,20 +59,9 @@ public class ScreeningRoom {
                     "Screening and screening list cannot be null.");
         }
 
-        // Get the requested screening's starting date and time.
-        LocalDateTime requestedStart = LocalDateTime.of(
-                pScreening.getScreeningDate().getScreeningDate(),
-                pScreening.getStartTime());
-
-        // Get its ending date and time.
-        LocalDateTime requestedEnd = LocalDateTime.of(
-                pScreening.getScreeningDate().getScreeningDate(),
-                pScreening.getEndTime());
-
-        // If the screening ends after midnight, move its end to the next day.
-        if (!requestedEnd.isAfter(requestedStart)) {
-            requestedEnd = requestedEnd.plusDays(1);
-        }
+        // Get the requested screening's start and end date/time.
+        LocalDateTime requestedStart = pScreening.getStartDateTime();
+        LocalDateTime requestedEnd = pScreening.getEndDateTime();
 
         // Check every screening already scheduled.
         for (Screening existingScreening : pScreenings) {
@@ -84,27 +75,22 @@ public class ScreeningRoom {
             if (existingScreening.getScreeningRoom().getRoomNumber()
                     == this.aRoomNumber) {
 
-                LocalDateTime existingStart = LocalDateTime.of(
-                        existingScreening.getScreeningDate().getScreeningDate(),
-                        existingScreening.getStartTime());
+                LocalDateTime existingStart =
+                        existingScreening.getStartDateTime();
 
-                LocalDateTime existingEnd = LocalDateTime.of(
-                        existingScreening.getScreeningDate().getScreeningDate(),
-                        existingScreening.getEndTime());
-
-                if (!existingEnd.isAfter(existingStart)) {
-                    existingEnd = existingEnd.plusDays(1);
-                }
+                LocalDateTime existingEnd =
+                        existingScreening.getEndDateTime();
 
                 // Check whether the two screening times overlap.
                 if (requestedStart.isBefore(existingEnd)
                         && existingStart.isBefore(requestedEnd)) {
+
                     return false;
                 }
             }
         }
 
-        // No conflicting screening was found, so yeah the room is available.
+        // No conflicting screening was found so yeah return true.
         return true;
     }
 }

@@ -5,12 +5,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
 import org.champlain.prog2.grandviewmovietheater.Model.User;
 import org.champlain.prog2.grandviewmovietheater.Model.UserList;
 import org.champlain.prog2.grandviewmovietheater.Model.UserType;
@@ -58,16 +60,21 @@ public class LoginManagerController {
         // Check that both fields contain information.
         if (email.isEmpty() || password.isEmpty()) {
 
-            messageLabel.setText("Please enter your email and password.");
+            messageLabel.setText(
+                    "Please enter your email and password."
+            );
 
         } else {
 
             // Authenticate the user using UserList.
-            User user = UserList.getUserList().authenticate(email, password);
+            User user = UserList.getUserList()
+                    .authenticate(email, password);
 
             if (user == null) {
 
-                messageLabel.setText("Invalid email or password.");
+                messageLabel.setText(
+                        "Invalid email or password."
+                );
 
             } else if (user.getType() == UserType.MANAGER) {
 
@@ -87,22 +94,37 @@ public class LoginManagerController {
 
         try {
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("managerboard.fxml")
+            FXMLLoader fxmlLoader = new FXMLLoader(
+                    GrandViewApplication.class.getResource(
+                            "managerboard.fxml"
+                    )
             );
 
-            Parent root = loader.load();
+            Parent view = fxmlLoader.load();
 
-            Stage stage = (Stage) loginButton.getScene().getWindow();
+            Scene nextScene = new Scene(view);
 
-            stage.setScene(new Scene(root));
-            stage.setTitle("GrandView Theatre - Manager Dashboard");
-            stage.show();
+            Stage nextStage = (Stage) loginButton.getScene().getWindow();
+
+            nextStage.setScene(nextScene);
+            nextStage.setTitle(
+                    "GrandView Theatre - Manager Dashboard"
+            );
+            nextStage.show();
 
         } catch (IOException | NullPointerException e) {
 
-            messageLabel.setText("Unable to open Manager Dashboard.");
-            e.printStackTrace();
+            Alert navigationError = new Alert(Alert.AlertType.ERROR);
+
+            navigationError.setHeaderText(
+                    "Unable to open Manager Dashboard."
+            );
+
+            navigationError.setContentText(
+                    "Please check that the manager dashboard page exists."
+            );
+
+            navigationError.showAndWait();
         }
     }
 
@@ -115,26 +137,39 @@ public class LoginManagerController {
 
         try {
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("home.fxml")
+            FXMLLoader fxmlLoader = new FXMLLoader(
+                    GrandViewApplication.class.getResource(
+                            "home-view.fxml"
+                    )
             );
 
-            Parent root = loader.load();
+            Parent view = fxmlLoader.load();
 
-            HomeController controller = loader.getController();
+            HomeController controller = fxmlLoader.getController();
 
             controller.setHome(pUser);
 
-            Stage stage = (Stage) loginButton.getScene().getWindow();
+            Scene nextScene = new Scene(view);
 
-            stage.setScene(new Scene(root));
-            stage.setTitle("GrandView Theatre - Home");
-            stage.show();
+            Stage nextStage = (Stage) loginButton.getScene().getWindow();
+
+            nextStage.setScene(nextScene);
+            nextStage.setTitle("GrandView Theatre - Home");
+            nextStage.show();
 
         } catch (IOException | NullPointerException e) {
 
-            messageLabel.setText("Unable to open Customer Home.");
-            e.printStackTrace();
+            Alert navigationError = new Alert(Alert.AlertType.ERROR);
+
+            navigationError.setHeaderText(
+                    "Unable to open Customer Home."
+            );
+
+            navigationError.setContentText(
+                    "Please check that the customer home page exists."
+            );
+
+            navigationError.showAndWait();
         }
     }
 
@@ -144,7 +179,9 @@ public class LoginManagerController {
     @FXML
     private void handleSignUp() {
 
-        messageLabel.setText("Customer registration is not available yet.");
+        messageLabel.setText(
+                "Customer registration is not available yet."
+        );
     }
 
     /**

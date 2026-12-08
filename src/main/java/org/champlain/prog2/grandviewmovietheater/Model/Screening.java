@@ -48,6 +48,10 @@ public class Screening {
      * Saves the screening's assigned screening room. It cannot be null.
      */
     private ScreeningRoom aScreeningRoom;
+    /**
+     * Saves the availability of the screening. It cannot be below 0.
+     */
+    private int aAvailability;
 
     /**
      * Constructor to create a new instance of Screening.
@@ -65,6 +69,7 @@ public class Screening {
         this.setStartDateTime(pStartTime);
         this.setEndDateTime();
         this.setScreeningRoom(pScreeningRoom);
+        this.aAvailability = this.aScreeningRoom.getCapacity();
     }
 
     /**
@@ -231,4 +236,30 @@ public class Screening {
     public ScreeningRoom getScreeningRoom() {
         return this.aScreeningRoom;
     }
+
+    /**
+     * Setter method to set the availability of a screening and assign it to {@link Screening#aAvailability}.
+     *
+     * @param pAvailability int value for the availability of a screening.
+     * @throws IllegalArgumentException If the availability is negative.
+     * @throws IllegalArgumentException If the availability is greater than the capacity of screening room.
+     */
+    public void setScreeningAvailability(int pAvailability) {
+        if (pAvailability < 0) {
+            throw new IllegalArgumentException("The availability of a screening cannot be negative.");
+        }
+
+        if (pAvailability > this.aScreeningRoom.getCapacity()) {
+            throw new IllegalArgumentException("The availability of a screening cannot be greater than the capacity of the screening room.");
+        }
+
+        this.aAvailability = pAvailability;
+    }
+
+    /**
+     * Getter method to get the availability of a screening.
+     *
+     * @return The availability of a screening as an int.
+     */
+    public int getScreeningAvailability() { return this.aAvailability; }
 }

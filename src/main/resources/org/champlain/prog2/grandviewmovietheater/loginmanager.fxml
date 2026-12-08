@@ -14,7 +14,8 @@
 
 <VBox prefHeight="600.0" prefWidth="650.0" spacing="0"
       xmlns="http://javafx.com/javafx/27.0.1.1"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.champlain.prog2.grandviewmovietheater.Controllers.LoginManagerController">
 
     <HBox alignment="CENTER_LEFT" prefHeight="75" spacing="12"
           style="-fx-background-color: #171717;">
@@ -83,9 +84,11 @@
 
             <Label fx:id="messageLabel"
                    text=""
+                   wrapText="true"
                    style="-fx-text-fill: red;" />
 
             <Button fx:id="loginButton"
+                    onAction="#handleLogin"
                     maxWidth="Infinity"
                     prefHeight="42"
                     text="Login"
@@ -98,12 +101,14 @@
                    style="-fx-text-fill: #666666;" />
 
             <Button fx:id="signUpButton"
+                    onAction="#handleSignUp"
                     text="Create an Account"
                     style="-fx-background-color: transparent;
                            -fx-text-fill: #811F32;
                            -fx-font-weight: bold;" />
 
             <Button fx:id="exitButton"
+                    onAction="#handleExit"
                     prefWidth="100"
                     prefHeight="30"
                     text="Exit"

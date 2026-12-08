@@ -63,7 +63,7 @@ public class LoginManagerController {
         } else {
 
             // Authenticate the user using UserList.
-            User user = UserList.getInstance().authenticate(email, password);
+            User user = UserList.getUserList().authenticate(email, password);
 
             if (user == null) {
 

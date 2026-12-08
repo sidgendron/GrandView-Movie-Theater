@@ -15,8 +15,7 @@
 
 <!--Author: Sydney Gendron-->
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="538.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.champlain.prog2.grandviewmovietheater.Controllers.PurchaseTicketsController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="538.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.champlain.prog2.grandviewmovietheater.Controllers.PurchaseTicketsController">
    <children>
       <HBox prefHeight="58.0" prefWidth="650.0" style="-fx-background-color: #1c1b1f;">
          <children>
@@ -35,14 +34,6 @@
                   <Insets bottom="10.0" left="20.0" top="10.0" />
                </padding>
             </Label>
-            <Button fx:id="aLogOutButton" mnemonicParsing="false" onAction="#onLogOutButtonClick" prefHeight="30.0" prefWidth="66.0" style="-fx-background-color: #940011;" text="Log Out" textFill="WHITE">
-               <HBox.margin>
-                  <Insets bottom="15.0" top="15.0" />
-               </HBox.margin>
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
          </children>
       </HBox>
       <Label fx:id="aMovieTitleLabel" prefHeight="18.0" prefWidth="742.0" text="Beverly Hills Chihuahua 3: Viva la Fiesta!">

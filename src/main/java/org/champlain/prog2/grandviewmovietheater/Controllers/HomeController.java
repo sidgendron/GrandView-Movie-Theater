@@ -19,9 +19,6 @@ import java.io.IOException;
 
 public class HomeController {
     @FXML
-    private Button aLogOutButton;
-
-    @FXML
     private Label aInformationLabel;
 
     @FXML
@@ -33,12 +30,7 @@ public class HomeController {
     @FXML
     private Button aDeleteButton;
 
-    @FXML
-    private Button aCloseButton;
-
     private MovieList aMovieList;
-
-    private boolean aIsManager;
 
     private User aUser;
 
@@ -70,11 +62,7 @@ public class HomeController {
     }
 
     private boolean isManager(User pUser) {
-        return pUser.getType() = "Manager";
-    }
-
-    public User getUserLoggedIn() {
-        return this.aUser;
+        return pUser.getType() == UserType.MANAGER;
     }
 
     private void managerView(User pUser) {
@@ -107,8 +95,6 @@ public class HomeController {
         nextStage.initOwner(this.aMovieListView.getScene().getWindow());
         nextStage.showAndWait();
 
-        this.aUser = controller.getUserLoggedIn();
-        this.managerView(this.aUser);
         this.aMovieListView.refresh();
     }
 
@@ -116,7 +102,6 @@ public class HomeController {
     protected void onLogOutButtonClick() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("loginmanager.fxml"));
         Parent view = fxmlLoader.load();
-        LoginManagerController controller = fxmlLoader.getController();
         Scene nextScene = new Scene(view, 500, 500);
         Stage nextStage = new Stage();
         nextStage.setScene(nextScene);
@@ -124,9 +109,6 @@ public class HomeController {
         nextStage.initModality(Modality.WINDOW_MODAL);
         nextStage.initOwner(this.aMovieListView.getScene().getWindow());
         nextStage.showAndWait();
-
-        this.aUser = controller.getUserLoggedIn();
-        this.managerView(this.aUser);
     }
 
     @FXML

@@ -5,8 +5,9 @@ import javafx.collections.ObservableList;
 
 /**
  * Singleton list of all movies available at GMV.
- * Only one instance of the class in the whole app so all
- * the classes sees the same
+ * Only one instance of the class exists in the whole application
+ * so all classes share the same movie collection.
+ *
  * @author Keren
  */
 public class MovieList {
@@ -33,7 +34,7 @@ public class MovieList {
      *
      * @return the single MovieList instance
      */
-    public static  MovieList getInstance() {
+    public static MovieList getMovieList() {
         if (aInstance == null) {
             aInstance = new MovieList();
         }
@@ -61,10 +62,13 @@ public class MovieList {
             throw new IllegalArgumentException(
                     "Movie cannot be null.");
         }
+
         if (getMovieById(pMovie.getMovieId()) != null) {
             throw new IllegalArgumentException(
-                    "A movie with ID " + pMovie.getMovieId() + " already exists.");
+                    "A movie with ID " + pMovie.getMovieId()
+                            + " already exists.");
         }
+
         this.aMovies.add(pMovie);
     }
 
@@ -79,6 +83,7 @@ public class MovieList {
             throw new IllegalArgumentException(
                     "Movie cannot be null.");
         }
+
         this.aMovies.remove(pMovie);
     }
 
@@ -94,6 +99,7 @@ public class MovieList {
                 return movie;
             }
         }
+
         return null;
     }
 

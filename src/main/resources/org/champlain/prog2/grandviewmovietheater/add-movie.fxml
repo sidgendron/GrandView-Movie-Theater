@@ -14,7 +14,8 @@
 
 <VBox prefHeight="600.0" prefWidth="650.0" spacing="0"
       xmlns="http://javafx.com/javafx/27.0.1.1"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.champlain.prog2.grandviewmovietheater.Controllers.AddMovieController">
 
     <HBox alignment="CENTER_LEFT" prefHeight="63.0" prefWidth="650.0"
           spacing="12" style="-fx-background-color: #171717;">
@@ -111,7 +112,7 @@
                     <Label text="Length" />
                     <TextField fx:id="lengthField"
                                prefHeight="34"
-                               promptText="e.g. 60min" />
+                               promptText="e.g. 120 (minutes)" />
                 </VBox>
 
             </HBox>
@@ -152,6 +153,7 @@
 
                     <Button fx:id="chooseImageButton"
                             text="Choose Image"
+                            onAction="#handleChooseImage"
                             prefHeight="32"
                             style="-fx-background-color: #171717;
                                    -fx-text-fill: white;
@@ -166,6 +168,7 @@
 
                 <Button fx:id="backButton"
                         text="Back"
+                        onAction="#handleBack"
                         maxWidth="Infinity"
                         prefHeight="40"
                         HBox.hgrow="ALWAYS"
@@ -176,6 +179,7 @@
 
                 <Button fx:id="addMovieButton"
                         text="Add Movie"
+                        onAction="#handleAddMovie"
                         maxWidth="Infinity"
                         prefHeight="40"
                         HBox.hgrow="ALWAYS"

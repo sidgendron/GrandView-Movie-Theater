@@ -14,33 +14,34 @@
 
 <VBox prefHeight="600.0" prefWidth="650.0" spacing="0"
       xmlns="http://javafx.com/javafx/27.0.1.1"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.champlain.prog2.grandviewmovietheater.Controllers.ScheduleScreeningController">
 
     <HBox alignment="CENTER_LEFT" prefHeight="112.0" prefWidth="650.0"
           spacing="12" style="-fx-background-color: #171717;">
 
         <padding>
-            <Insets left="20" right="20" />
+            <Insets left="20" right="20"/>
         </padding>
 
         <ImageView fitHeight="40.0" fitWidth="74.0"
                    pickOnBounds="true" preserveRatio="true">
             <image>
-                <Image url="@Images/logo.png" />
+                <Image url="@Images/logo.png"/>
             </image>
         </ImageView>
 
         <Label text="GrandView Theatre" textFill="WHITE">
             <font>
-                <Font name="Bernard MT Condensed" size="35.0" />
+                <Font name="Bernard MT Condensed" size="35.0"/>
             </font>
         </Label>
 
-        <Region HBox.hgrow="ALWAYS" />
+        <Region HBox.hgrow="ALWAYS"/>
 
         <Label text="MANAGER" textFill="WHITE">
             <font>
-                <Font name="Britannic Bold" size="12.0" />
+                <Font name="Britannic Bold" size="12.0"/>
             </font>
         </Label>
 
@@ -51,14 +52,14 @@
           VBox.vgrow="ALWAYS">
 
         <padding>
-            <Insets bottom="20" left="30" right="30" top="30" />
+            <Insets bottom="20" left="30" right="30" top="30"/>
         </padding>
 
         <Label text="Schedule a Screening"
-               style="-fx-font-size: 25px; -fx-font-weight: bold;" />
+               style="-fx-font-size: 25px; -fx-font-weight: bold;"/>
 
         <Label text="Select a movie, date, time and screening room."
-               style="-fx-font-size: 13px; -fx-text-fill: #666666;" />
+               style="-fx-font-size: 13px; -fx-text-fill: #666666;"/>
 
         <VBox maxWidth="460" spacing="12"
               style="-fx-background-color: white;
@@ -67,36 +68,37 @@
                      -fx-border-radius: 8;">
 
             <padding>
-                <Insets bottom="20" left="25" right="25" top="20" />
+                <Insets bottom="20" left="25" right="25" top="20"/>
             </padding>
 
-            <Label text="Movie" />
+            <Label text="Movie"/>
 
             <ComboBox fx:id="movieComboBox"
                       maxWidth="Infinity"
                       prefHeight="38"
-                      promptText="Select a movie" />
+                      promptText="Select a movie"/>
 
-            <Label text="Screening Date" />
+            <Label text="Screening Date"/>
 
             <DatePicker fx:id="datePicker"
                         maxWidth="Infinity"
                         prefHeight="38"
-                        promptText="Choose a date" />
+                        promptText="Choose a date"
+                        onAction="#handleDateSelection"/>
 
-            <Label text="Showtime" />
+            <Label text="Showtime"/>
 
             <ComboBox fx:id="timeComboBox"
                       maxWidth="Infinity"
                       prefHeight="38"
-                      promptText="Select a time" />
+                      promptText="Select a time"/>
 
-            <Label text="Screening Room" />
+            <Label text="Screening Room"/>
 
             <ComboBox fx:id="roomComboBox"
                       maxWidth="Infinity"
                       prefHeight="38"
-                      promptText="Select a screening room" />
+                      promptText="Select a screening room"/>
 
             <HBox spacing="10">
 
@@ -108,7 +110,8 @@
                         style="-fx-background-color: #171717;
                                -fx-text-fill: white;
                                -fx-font-weight: bold;
-                               -fx-background-radius: 5;" />
+                               -fx-background-radius: 5;"
+                        onAction="#handleBack"/>
 
                 <Button fx:id="scheduleScreeningButton"
                         text="Schedule Screening"
@@ -118,14 +121,15 @@
                         style="-fx-background-color: #811F32;
                                -fx-text-fill: white;
                                -fx-font-weight: bold;
-                               -fx-background-radius: 5;" />
+                               -fx-background-radius: 5;"
+                        onAction="#handleScheduleScreening"/>
 
             </HBox>
 
         </VBox>
 
         <Label text="All scheduled showtimes will be available to customers."
-               style="-fx-font-size: 11px; -fx-text-fill: #777777;" />
+               style="-fx-font-size: 11px; -fx-text-fill: #777777;"/>
 
     </VBox>
 

@@ -26,21 +26,43 @@ public class User {
     private String aPassword;
 
     /**
-     * Creates a user with the provided information.
+     * The type of user.
+     */
+    private final UserType aType;
+
+    /**
+     * Creates a customer by default.
      *
      * @param pUserId the user's unique ID
      * @param pEmail the user's email address
      * @param pPassword the user's password
+     */
+    public User(int pUserId, String pEmail, String pPassword) {
+        this(pUserId, pEmail, pPassword, UserType.CUSTOMER);
+    }
+
+    /**
+     * Creates a user with the provided information and allow you to choose the type
+     *
+     * @param pUserId the user's unique ID
+     * @param pEmail the user's email address
+     * @param pPassword the user's password
+     *  @param pType the user's type
      * @throws IllegalArgumentException if the ID or any other value is invalid
      */
-    public User(int pUserId,String pEmail, String pPassword) {
+    public User(int pUserId,String pEmail, String pPassword, UserType pType) {
 
         if (pUserId <= 0) {
             throw new IllegalArgumentException(
                     "User ID must be greater than 0.");
         }
+        if (pType == null) {
+            throw new IllegalArgumentException(
+                    "User type cannot be null.");
+        }
 
         this.aUserId = pUserId;
+        this.aType = pType;
 
         this.setEmail(pEmail);
         this.setPassword(pPassword);
@@ -114,5 +136,14 @@ public class User {
         }
 
         this.aPassword = pPassword;
+    }
+
+    /**
+     * Gets the user's type.
+     *
+     * @return the user's type
+     */
+    public UserType getType() {
+        return this.aType;
     }
 }

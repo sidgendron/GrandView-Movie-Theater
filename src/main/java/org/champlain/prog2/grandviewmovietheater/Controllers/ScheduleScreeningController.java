@@ -1,6 +1,5 @@
 package org.champlain.prog2.grandviewmovietheater.Controllers;
 
-
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -94,10 +93,12 @@ public class ScheduleScreeningController {
                 }
         );
 
+        // Load the five screening rooms.
+        // The initial capacity is a temporary default.
         List<ScreeningRoom> rooms = new ArrayList<>();
 
         for (int roomNumber = 1; roomNumber <= 5; roomNumber++) {
-            rooms.add(new ScreeningRoom(roomNumber));
+            rooms.add(new ScreeningRoom(roomNumber, 100));
         }
 
         this.roomComboBox.setItems(
@@ -116,7 +117,9 @@ public class ScheduleScreeningController {
                         if (pEmpty || pRoom == null) {
                             setText(null);
                         } else {
-                            setText("Room " + pRoom.getRoomNumber());
+                            setText("Room " + pRoom.getRoomNumber()
+                                    + " (" + pRoom.getCapacity()
+                                    + " seats)");
                         }
                     }
                 }
@@ -134,7 +137,9 @@ public class ScheduleScreeningController {
                         if (pEmpty || pRoom == null) {
                             setText(null);
                         } else {
-                            setText("Room " + pRoom.getRoomNumber());
+                            setText("Room " + pRoom.getRoomNumber()
+                                    + " (" + pRoom.getCapacity()
+                                    + " seats)");
                         }
                     }
                 }
@@ -471,4 +476,3 @@ public class ScheduleScreeningController {
         alert.showAndWait();
     }
 }
-

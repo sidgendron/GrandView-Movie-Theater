@@ -28,7 +28,7 @@ public class ScreeningDateList {
 
     /**
      * Get the single instance of the ScreeningDateList class.
-     * If it doesn't yet exist, it is created.
+     * Additionally, if the instance doesn't exist yet, it is created.
      *
      * @return The single instance of the class as a ScreeningDateList object.
      */
@@ -54,10 +54,15 @@ public class ScreeningDateList {
      *
      * @param pScreeningDate ScreeningDate object for the date to add.
      * @throws IllegalArgumentException If the screening date is null.
+     * @throws IllegalArgumentException If the screening date already exists.
      */
     public void addScreeningDate(ScreeningDate pScreeningDate) {
         if (pScreeningDate == null) {
             throw new IllegalArgumentException("The screening date cannot be null.");
+        }
+
+        if (this.aScreeningDates.contains(pScreeningDate)) {
+            throw new IllegalArgumentException("This screening date already exists, it cannot be added twice!");
         }
 
         this.aScreeningDates.add(pScreeningDate);
@@ -67,7 +72,7 @@ public class ScreeningDateList {
      * Check if the movie's updated length causes any of its screenings to become invalid.
      *
      * @param pMovie Movie object for the movie being updated.
-     * @param pMovieLength int value for the update movie length.
+     * @param pMovieLength int value for the updated movie length.
      * @throws IllegalArgumentException If the movie is null.
      */
     public void validateScreenings(Movie pMovie, int pMovieLength) {

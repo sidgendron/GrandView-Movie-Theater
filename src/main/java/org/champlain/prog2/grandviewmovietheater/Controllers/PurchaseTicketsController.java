@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import org.champlain.prog2.grandviewmovietheater.Model.*;
 
@@ -81,5 +82,18 @@ public class PurchaseTicketsController {
         PauseTransition delay = new PauseTransition(Duration.seconds(5));
         delay.setOnFinished(event -> addedTicketAlert.close());
         delay.play();
+    }
+
+    @FXML
+    protected void onPurchaseButtonClick() {
+        Alert information = new Alert(Alert.AlertType.INFORMATION, "Finalizing purchases online is not available yet due to provider issues. We apologize for the inconvenience.");
+        information.showAndWait();
+    }
+
+
+    @FXML
+    protected void onBackButtonClick() {
+        Stage stage = (Stage) this.aMovieTitleLabel.getScene().getWindow();
+        stage.close();
     }
 }

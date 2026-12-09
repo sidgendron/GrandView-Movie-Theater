@@ -7,19 +7,40 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.champlain.prog2.grandviewmovietheater.Model.*;
 
+/**
+ * Represents the controller for the Create Account view.
+ *
+ * @author Sydney Gendron
+ */
 public class CreateAccountController {
+    /**
+     * Holds the TextField for the customer's name.
+     */
     @FXML
     private TextField aNameTextField;
 
+    /**
+     * Holds the TextField for the customer's email.
+     */
     @FXML
     private TextField aEmailTextField;
 
+    /**
+     * Holds the TextField for the customer's phone number.
+     */
     @FXML
     private TextField aPhoneNumberTextField;
 
+    /**
+     * Holds the PasswordField for the customer's password.
+     */
     @FXML
     private PasswordField aPasswordField;
 
+    /**
+     * Creates a new customer account using the information entered in the fields.
+     * Displays an error if any of the entered information is invalid.
+     */
     @FXML
     protected void onCreateAccountButtonClick() {
         String name = this.aNameTextField.getText().trim();
@@ -50,11 +71,19 @@ public class CreateAccountController {
         }
     }
 
+    /**
+     * Displays an error alert containing the input validation message.
+     *
+     * @param pException IllegalArgumentException for the error message.
+     */
     private void handleInputError(IllegalArgumentException pException) {
         Alert errorAlert = new Alert(Alert.AlertType.ERROR, "Entered invalid data: " + pException.getMessage());
         errorAlert.showAndWait();
     }
 
+    /**
+     * Clears all the input fields in the form.
+     */
     private void clearInputFields() {
         this.aNameTextField.clear();
         this.aEmailTextField.clear();
@@ -62,16 +91,25 @@ public class CreateAccountController {
         this.aPasswordField.clear();
     }
 
+    /**
+     * Closes the Create Account view and sends the user back to the previous page.
+     */
     @FXML
     protected void onCancelButtonClick() {
         closeCreateAccountView();
     }
 
+    /**
+     * Closes the Create Account view and sends the user back to the previous page.
+     */
     @FXML
     protected void onLoginButtonClick() {
         closeCreateAccountView();
     }
-    
+
+    /**
+     * Closes the Create Account view and sends the user back to the previous page.
+     */
     private void closeCreateAccountView() {
         Stage stage = (Stage) this.aNameTextField.getScene().getWindow();
         stage.close();

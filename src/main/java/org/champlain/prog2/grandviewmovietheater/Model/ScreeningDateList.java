@@ -10,21 +10,42 @@ import javafx.collections.ObservableList;
  */
 public class ScreeningDateList {
     /**
+     * Saves the single instance of the ScreeningDateList class.
+     */
+    private static ScreeningDateList aInstance;
+
+    /**
      * Saves the collection of screening dates.
      */
-    private static final ObservableList<ScreeningDate> aScreeningDates = FXCollections.observableArrayList();
+    private final ObservableList<ScreeningDate> aScreeningDates;
 
     /**
      * Private constructor to prevent instantiation outside the class.
      */
-    private ScreeningDateList() { }
+    private ScreeningDateList() {
+        this.aScreeningDates = FXCollections.observableArrayList();
+    }
 
     /**
-     * Returns the collection of screening dates.
+     * Get the single instance of the ScreeningDateList class.
+     * If it doesn't yet exist, it is created.
+     *
+     * @return The single instance of the class as a ScreeningDateList object.
+     */
+    public static ScreeningDateList getScreeningDateList() {
+        if (aInstance == null) {
+            aInstance = new ScreeningDateList();
+        }
+
+        return aInstance;
+    }
+
+    /**
+     * Get the collection of screening dates.
      *
      * @return The list of screening dates as an unmodifiable list.
      */
-    public static ObservableList<ScreeningDate> getScreeningDates() {
+    public ObservableList<ScreeningDate> getScreeningDates() {
         return FXCollections.unmodifiableObservableList(aScreeningDates);
     }
 
@@ -34,12 +55,12 @@ public class ScreeningDateList {
      * @param pScreeningDate ScreeningDate object for the date to add.
      * @throws IllegalArgumentException If the screening date is null.
      */
-    public static void addScreeningDate(ScreeningDate pScreeningDate) {
+    public void addScreeningDate(ScreeningDate pScreeningDate) {
         if (pScreeningDate == null) {
             throw new IllegalArgumentException("The screening date cannot be null.");
         }
 
-        aScreeningDates.add(pScreeningDate);
+        this.aScreeningDates.add(pScreeningDate);
     }
 
     /**
@@ -48,11 +69,11 @@ public class ScreeningDateList {
      * @param pScreeningDate ScreeningDate object for the date to remove.
      * @throws IllegalArgumentException If the screening date is null.
      */
-    public static void removeScreeningDate(ScreeningDate pScreeningDate) {
+    public void removeScreeningDate(ScreeningDate pScreeningDate) {
         if (pScreeningDate == null) {
             throw new IllegalArgumentException("The screening date cannot be null.");
         }
 
-        aScreeningDates.remove(pScreeningDate);
+        this.aScreeningDates.remove(pScreeningDate);
     }
 }

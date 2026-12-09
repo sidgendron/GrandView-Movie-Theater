@@ -3,6 +3,7 @@ package org.champlain.prog2.grandviewmovietheater.Model;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
@@ -67,8 +68,8 @@ public class ScreeningDate {
      * Check if the screening date is in the past.
      *
      * @param pCurrentDate LocalDate object for the current date.
-     * @throws IllegalArgumentException If the current date is null.
      * @return True if the screening date is in the past, false otherwise.
+     * @throws IllegalArgumentException If the current date is null.
      */
     public boolean isBefore(LocalDate pCurrentDate) {
         if (pCurrentDate == null) {
@@ -105,6 +106,31 @@ public class ScreeningDate {
         }
 
         this.aScreenings.add(pScreening);
+    }
+
+    /**
+     * Checks if the updated movie length causes the screening to overlap with another in the
+     * same screening room.
+     *
+     * @param pScreening Screening object for the screening being updated.
+     * @param pMovieLength int value for the updated movie length.
+     * @throws IllegalArgumentException If the screening is null.
+     */
+    public void validateScreeningLength(Screening pScreening, int pMovieLength) {
+        if (pScreening == null) {
+            throw new IllegalArgumentException("The screening cannot be null.");
+        }
+
+        LocalDateTime updatedEndDateTime = pScreening.getEndDateTime(pMovieLength);
+
+        for (Screening screening : this.aScreenings) {
+            if (screening != pScreening && pScreening.getScreeningRoom() == screening.getScreeningRoom()) {
+                if (pScreening.getStartDateTime().isBefore(screening.getEndDateTime()) &&
+                        updatedEndDateTime.isAfter(screening.getStartDateTime())) {
+                    throw new IllegalArgumentException("There is already a screening at this time.");
+                }
+            }
+        }
     }
 
     /**

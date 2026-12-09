@@ -1,5 +1,7 @@
 package org.champlain.prog2.grandviewmovietheater.Controllers;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -48,35 +50,37 @@ public class MovieDetailsController {
 
     private User aUser;
 
-    private ScreeningDateList aScreeningDates;
-
-    private ScreeningDate aScreenings;
-
     private ScreeningDate aSelectedDate;
 
     private Screening aSelectedTime;
 
     @FXML
     public void initialize() {
-        this.aDateComboBox.setItems(this.aScreeningDates.getScreeningDates());
+        this.aDateComboBox.setItems(ScreeningDateList.getScreeningDates());
 
         this.aDateComboBox.setOnAction(event -> {
             this.aSelectedDate = this.aDateComboBox.getValue();
+            this.aSelectedTime = null;
 
             this.aTimeComboBox.getItems().clear();
 
             if (this.aSelectedDate != null) {
-                this.aTimeComboBox.setItems(this.aScreenings.getScreenings());
+                showtimeAvailability();
+            }
+        });
+
+        this.aTimeComboBox.setOnShowing(event -> {
+            if (this.aDateComboBox.getValue() == null) {
+                // This prevents the user from opening the time ComboBox if no date is selected.
+                event.consume();
+
+                Alert dateSelectionInformation = new Alert(Alert.AlertType.INFORMATION, "To see the list of showtimes for a movie, you must first select a date.");
+                dateSelectionInformation.showAndWait();
             }
         });
 
         this.aTimeComboBox.setOnAction(event -> {
-            if (this.aSelectedDate == null) {
-                Alert dateSelectionError = new Alert(Alert.AlertType.ERROR, "To see the list of showtimes for a movie, you must first select a date.");
-                dateSelectionError.showAndWait();
-            } else {
-                this.aSelectedTime = this.aTimeComboBox.getValue();
-            }
+            this.aSelectedTime = this.aTimeComboBox.getValue();
         });
     }
 
@@ -100,10 +104,6 @@ public class MovieDetailsController {
         return pUser.getType() == UserType.MANAGER;
     }
 
-    public User getUserLoggedIn() {
-        return this.aUser;
-    }
-
     private void managerView(User pUser) {
         if (isManager(pUser)) {
             this.aLengthTextField.setEditable(true);
@@ -120,50 +120,49 @@ public class MovieDetailsController {
         }
     }
 
-    @FXML
-    protected void onLogOutButtonClick() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("loginmanager.fxml"));
-        Parent view = fxmlLoader.load();
-        LoginManagerController controller = fxmlLoader.getController();
-        Scene nextScene = new Scene(view, 500, 500);
-        Stage nextStage = new Stage();
-        nextStage.setScene(nextScene);
-        nextStage.setTitle("Login");
-        nextStage.initModality(Modality.WINDOW_MODAL);
-        nextStage.initOwner(this.aMovieTitleLabel.getScene().getWindow());
-        nextStage.showAndWait();
+    private void showtimeAvailability() {
+        ObservableList<Screening> availableScreenings = FXCollections.observableArrayList();
 
-        this.aUser = controller.getUserLoggedIn();
-        this.managerView(this.aUser);
+        for (Screening screening : this.aSelectedDate.getScreenings()) {
+            if (screening.getMovie().equals(this.aMovie) && screening.hasAvailableSeats()) {
+                availableScreenings.add(screening);
+            }
+        }
+
+        this.aTimeComboBox.setItems(availableScreenings);
     }
 
     @FXML
     protected void onSaveButtonClick() {
-        if (this.aLengthTextField.getText() == null) {
+        if (this.aLengthTextField.getText().isBlank()) {
             Alert invalidLengthError = new Alert(Alert.AlertType.ERROR, "The length text field cannot be left blank.\nPlease enter the movie's length and try again.");
             invalidLengthError.showAndWait();
+            return;
         }
 
-        if (this.aLanguageTextField.getText() == null) {
+        if (this.aLanguageTextField.getText().isBlank()) {
             Alert invalidLanguageError = new Alert(Alert.AlertType.ERROR, "The language text field cannot be left blank.\nPlease enter the movie's language and try again.");
             invalidLanguageError.showAndWait();
+            return;
         }
 
-        if (this.aGenreTextField.getText() == null) {
+        if (this.aGenreTextField.getText().isBlank()) {
             Alert invalidGenreError = new Alert(Alert.AlertType.ERROR, "The genre text field cannot be left blank.\nPlease enter the movie's genre and try again.");
             invalidGenreError.showAndWait();
+            return;
         }
 
-        if (this.aDescriptionTextArea.getText() == null) {
+        if (this.aDescriptionTextArea.getText().isBlank()) {
             Alert invalidDescriptionError = new Alert(Alert.AlertType.ERROR, "The description text area cannot be left blank.\nPlease enter the movie's description and try again.");
             invalidDescriptionError.showAndWait();
+            return;
         }
 
         try {
-            this.aMovie.setMovieLength(Integer.parseInt(this.aLengthTextField.getText()));
-            this.aMovie.setLanguage(this.aLanguageTextField.getText());
-            this.aMovie.setGenre(this.aGenreTextField.getText());
-            this.aMovie.setDescription(this.aDescriptionTextArea.getText());
+            this.aMovie.setMovieLength(Integer.parseInt(this.aLengthTextField.getText().trim()));
+            this.aMovie.setLanguage(this.aLanguageTextField.getText().trim());
+            this.aMovie.setGenre(this.aGenreTextField.getText().trim());
+            this.aMovie.setDescription(this.aDescriptionTextArea.getText().trim());
         } catch (IllegalArgumentException e) {
             handleInputError(e);
         }
@@ -176,6 +175,12 @@ public class MovieDetailsController {
 
     @FXML
     protected void onGetTicketsButtonClick(ActionEvent pEvent) throws IOException {
+        if (this.aSelectedDate == null || this.aSelectedTime == null) {
+            Alert selectionError = new Alert(Alert.AlertType.ERROR, "To purchase tickets for the movie, you must first select a date and a time.");
+            selectionError.showAndWait();
+            return;
+        }
+
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("purchase-tickets.fxml"));
         Parent view = fxmlLoader.load();
         PurchaseTicketsController controller = fxmlLoader.getController();
@@ -187,8 +192,6 @@ public class MovieDetailsController {
         nextStage.initModality(Modality.WINDOW_MODAL);
         nextStage.initOwner(this.aMovieTitleLabel.getScene().getWindow());
         nextStage.showAndWait();
-
-        this.aUser = controller.getUserLoggedIn();
     }
 
     @FXML

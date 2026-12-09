@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -10,20 +11,25 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="600.0" prefWidth="650.0" spacing="0"
+<VBox prefHeight="600.0" prefWidth="650.0"
+      spacing="0"
       xmlns="http://javafx.com/javafx/27.0.1.1"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.champlain.prog2.grandviewmovietheater.Controllers.ManagerDashboardController">
 
-    <HBox alignment="CENTER_LEFT" prefHeight="75" spacing="12"
+    <HBox alignment="CENTER_LEFT"
+          prefHeight="75"
+          spacing="12"
           style="-fx-background-color: #171717;">
 
         <padding>
             <Insets left="20" right="20"/>
         </padding>
 
-        <ImageView fitHeight="55.0" fitWidth="65.0"
-                   pickOnBounds="true" preserveRatio="true">
+        <ImageView fitHeight="55.0"
+                   fitWidth="65.0"
+                   pickOnBounds="true"
+                   preserveRatio="true">
             <image>
                 <Image url="@Images/logo.png"/>
             </image>
@@ -38,10 +44,13 @@
         <Region HBox.hgrow="ALWAYS"/>
 
         <Label style="-fx-font-weight: bold;"
-               text="MANAGER" textFill="WHITE"/>
+               text="MANAGER"
+               textFill="WHITE"/>
+
     </HBox>
 
-    <VBox alignment="TOP_CENTER" spacing="22"
+    <VBox alignment="TOP_CENTER"
+          spacing="22"
           style="-fx-background-color: #F7F7F7;"
           VBox.vgrow="ALWAYS">
 
@@ -60,6 +69,7 @@
 
         <VBox maxWidth="450" spacing="15">
 
+            <!-- Manage Movies -->
             <VBox spacing="8"
                   style="-fx-background-color: white;
                          -fx-border-color: #DDDDDD;
@@ -83,16 +93,18 @@
                 </Label>
 
                 <Button fx:id="manageMoviesButton"
-                        onAction="#handleManageMovies"
                         maxWidth="Infinity"
                         prefHeight="40"
                         style="-fx-background-color: #811F32;
                                -fx-text-fill: white;
                                -fx-font-weight: bold;
                                -fx-background-radius: 5;"
-                        text="Manage Movies"/>
+                        text="Manage Movies"
+                        onAction="#handleManageMovies"/>
+
             </VBox>
 
+            <!-- Manage Screenings -->
             <VBox spacing="8"
                   style="-fx-background-color: white;
                          -fx-border-color: #DDDDDD;
@@ -109,27 +121,32 @@
                        text="Manage Screenings"/>
 
                 <Label style="-fx-text-fill: #777777;"
-                       text="Select a movie from the list to schedule its screening date, time and room.">
+                       text="Select a movie from the list to schedule or view its screening date, time and room.">
                     <font>
                         <Font size="11.0"/>
                     </font>
                 </Label>
 
+                <ComboBox fx:id="movieComboBox"
+                          maxWidth="Infinity"
+                          prefHeight="35"
+                          promptText="Select a movie..."/>
+
                 <Button fx:id="scheduleShowtimeButton"
-                        onAction="#handleManageScreenings"
                         maxWidth="Infinity"
                         prefHeight="40"
                         style="-fx-background-color: #811F32;
                                -fx-text-fill: white;
                                -fx-font-weight: bold;
                                -fx-background-radius: 5;"
-                        text="Manage Screenings"/>
+                        text="Manage Screenings"
+                        onAction="#handleManageScreenings"/>
+
             </VBox>
 
         </VBox>
 
         <Button fx:id="logoutButton"
-                onAction="#handleLogout"
                 prefHeight="38"
                 prefWidth="130"
                 style="-fx-background-color: #171717;
@@ -137,7 +154,9 @@
                        -fx-border-color: #171717;
                        -fx-border-radius: 5;
                        -fx-background-radius: 5;"
-                text="Log Out"/>
+                text="Log Out"
+                onAction="#handleLogout"/>
 
     </VBox>
+
 </VBox>

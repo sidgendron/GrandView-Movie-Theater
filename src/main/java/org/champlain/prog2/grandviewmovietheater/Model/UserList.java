@@ -110,5 +110,23 @@ public class UserList {
 
         return null;
     }
+
+    /**
+     * Finds a user using their ID.
+     *
+     * @param pId the ID to search for
+     * @return the matching user, or null if not found
+     */
+    public User getUserById(int pId) {
+
+        for (User user : this.aUsers) {
+
+            if (user.getUserId() == pId) {
+                return user;
+            }
+        }
+
+        return null;
+    }
 }
 

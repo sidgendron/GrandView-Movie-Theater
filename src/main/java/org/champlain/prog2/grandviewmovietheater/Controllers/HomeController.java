@@ -32,8 +32,12 @@ public class HomeController {
 
     private User aUser;
 
+    private MovieList aMovieList;
+
     @FXML
     public void initialize() {
+        this.aMovieList = MovieList.getMovieList();
+
         this.aMovieListView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Movie selected = this.aMovieListView.getSelectionModel().getSelectedItem();
@@ -80,7 +84,7 @@ public class HomeController {
     }
 
     private void displayMovies() {
-        this.aMovieListView.setItems(MovieList.getMovies());
+        this.aMovieListView.setItems(this.aMovieList.getMovies());
     }
 
     @FXML
@@ -137,7 +141,7 @@ public class HomeController {
                 Optional<ButtonType> result = deletionConfirmation.showAndWait();
 
                 if (result.isPresent() && result.get() == ButtonType.OK) {
-                    MovieList.removeMovie(selected);
+                    this.aMovieList.removeMovie(selected);
 
                     Alert successfulDeleteAlert = new Alert(Alert.AlertType.INFORMATION, "The movie was successfully deleted!");
                     successfulDeleteAlert.show();

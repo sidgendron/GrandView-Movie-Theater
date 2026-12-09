@@ -17,23 +17,52 @@ import org.champlain.prog2.grandviewmovietheater.Model.*;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * Represents the controller responsible for displaying the list of available/upcoming movies
+ * at the movie theater.
+ *
+ * @author Sydney Gendron
+ */
 public class HomeController {
+    /**
+     * Holds the Label for instructions/information.
+     */
     @FXML
     private Label aInformationLabel;
 
+    /**
+     * Holds the ListView for displaying the available/upcoming movies.
+     */
     @FXML
     private ListView<Movie> aMovieListView;
 
+    /**
+     * Holds the button used by managers to add movies.
+     */
     @FXML
     private Button aAddButton;
 
+    /**
+     * Holds the button used by managers to delete movies.
+     */
     @FXML
     private Button aDeleteButton;
 
+    /**
+     * Holds the user logged in.
+     */
     private User aUser;
 
+    /**
+     * Holds the singleton movie list.
+     */
     private MovieList aMovieList;
 
+    /**
+     * Initializes the controller.
+     * It retrieves the list of movies and sets up the items to open the Movie Details page
+     * when they are double-clicked.
+     */
     @FXML
     public void initialize() {
         this.aMovieList = MovieList.getMovieList();
@@ -56,6 +85,12 @@ public class HomeController {
         });
     }
 
+    /**
+     * Initializes the Home view with the user logged in.
+     * It sets up the page according to the user currently logged in.
+     *
+     * @param pUser User object for the user logged in.
+     */
     @FXML
     public void setHome(User pUser) {
         this.aUser = pUser;
@@ -63,10 +98,22 @@ public class HomeController {
         displayMovies();
     }
 
+    /**
+     * Checks if the user logged in is a manager.
+     *
+     * @param pUser User object to check the user logged in.
+     * @return True if the user is a manager, false otherwise.
+     */
     private boolean isManager(User pUser) {
         return pUser.getType() == UserType.MANAGER;
     }
 
+    /**
+     * Sets up the page according to the user logged in.
+     * Allows the manager to add and delete movies, and hides these buttons from customers.
+     *
+     * @param pUser User object for the user logged in.
+     */
     private void managerView(User pUser) {
         if (isManager(pUser)) {
             this.aInformationLabel.setText("Double click on a movie to view and edit its details.");
@@ -83,10 +130,20 @@ public class HomeController {
         }
     }
 
+    /**
+     * Displays the movies stored in the movie list.
+     */
     private void displayMovies() {
         this.aMovieListView.setItems(this.aMovieList.getMovies());
     }
 
+    /**
+     * Opens the Movie Details view for the specified movie.
+     * It passes the selected movie and the user logged in to the controller.
+     *
+     * @param pMovie Movie object for the movie that was selected.
+     * @throws IOException If the Movie Details FXML file cannot be loaded.
+     */
     @FXML
     protected void openMovieDetailsView(Movie pMovie) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("movie-details.fxml"));
@@ -104,6 +161,11 @@ public class HomeController {
         this.aMovieListView.refresh();
     }
 
+    /**
+     * Opens the Login page.
+     *
+     * @throws IOException If the Login FXML file cannot be loaded.
+     */
     @FXML
     protected void onLogOutButtonClick() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("loginmanager.fxml"));
@@ -114,6 +176,12 @@ public class HomeController {
         nextStage.setTitle("Login");
     }
 
+    /**
+     * Opens the Movie Management page for managers to add a new movie.
+     *
+     * @param pEvent ActionEvent triggered by clicking the add button.
+     * @throws IOException If the Movie Management FXML file cannot be loaded.
+     */
     @FXML
     protected void onAddButtonClick(ActionEvent pEvent) throws IOException {
         if (isManager(aUser)) {
@@ -131,6 +199,9 @@ public class HomeController {
         }
     }
 
+    /**
+     * Deletes the selected movie from the list.
+     */
     @FXML
     protected void onDeleteButtonClick() {
         if (isManager(aUser)) {
@@ -157,6 +228,9 @@ public class HomeController {
         }
     }
 
+    /**
+     * Closes the Home view and sends the user back to the previous page.
+     */
     @FXML
     protected void onCloseButtonClick() {
         Stage stage = (Stage) this.aMovieListView.getScene().getWindow();

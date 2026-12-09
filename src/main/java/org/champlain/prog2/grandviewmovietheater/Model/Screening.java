@@ -244,7 +244,7 @@ public class Screening {
      * @throws IllegalArgumentException If the availability is negative.
      * @throws IllegalArgumentException If the availability is greater than the capacity of screening room.
      */
-    public void setScreeningAvailability(int pAvailability) {
+    public void setAvailability(int pAvailability) {
         if (pAvailability < 0) {
             throw new IllegalArgumentException("The availability of a screening cannot be negative.");
         }
@@ -261,5 +261,14 @@ public class Screening {
      *
      * @return The availability of a screening as an int.
      */
-    public int getScreeningAvailability() { return this.aAvailability; }
+    public int getAvailability() { return this.aAvailability; }
+
+    /**
+     * Check if the screening has available seats.
+     *
+     * @return True if there is at least 1 seat available, false otherwise.
+     */
+    public boolean hasAvailableSeats() {
+        return this.aAvailability > 0;
+    }
 }

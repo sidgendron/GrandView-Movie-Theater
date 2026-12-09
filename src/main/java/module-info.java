@@ -8,4 +8,6 @@ module org.champlain.prog2.grandviewmovietheater {
     exports org.champlain.prog2.grandviewmovietheater;
     opens org.champlain.prog2.grandviewmovietheater.Model to javafx.fxml;
     exports org.champlain.prog2.grandviewmovietheater.Model;
+    opens org.champlain.prog2.grandviewmovietheater.Controllers to javafx.fxml;
+    exports org.champlain.prog2.grandviewmovietheater.Controllers;
 }

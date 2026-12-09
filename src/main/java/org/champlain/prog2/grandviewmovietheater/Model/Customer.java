@@ -15,6 +15,8 @@ public class Customer extends User {
      */
     private String aPhoneNumber;
 
+    private String aName;
+
     /**
      * Creates a customer with the provided information.
      *
@@ -24,14 +26,26 @@ public class Customer extends User {
      * @param pPhoneNumber the customer's phone number
      * @throws IllegalArgumentException if the phone number is invalid
      */
-    public Customer(int pUserId,
+    public Customer(int pUserId, String pName,
                     String pEmail, String pPassword,
                     String pPhoneNumber) {
 
         // Initialize the inherited User attributes.
         super(pUserId, pEmail, pPassword);
 
+        this.setName(pName);
         this.setPhoneNumber(pPhoneNumber);
+    }
+
+    private void setName(String pName) {
+        if (pName == null || pName.isBlank()) {
+            throw new IllegalArgumentException("No no!");
+        }
+        this.aName = pName;
+    }
+
+    private String getName() {
+        return this.aName;
     }
 
     /**

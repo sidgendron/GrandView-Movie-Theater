@@ -18,42 +18,91 @@ import org.champlain.prog2.grandviewmovietheater.Model.*;
 
 import java.io.IOException;
 
+/**
+ * Represents the controller responsible for displaying the movie details and allowing the
+ * manager to update a movie's information.
+ *
+ * @author Sydney Gendron
+ */
 public class MovieDetailsController {
+    /**
+     * Holds the Label for the movie title.
+     */
     @FXML
     private Label aMovieTitleLabel;
 
+    /**
+     * Holds the ImageView for the movie cover.
+     */
     @FXML
     private ImageView aMovieImageView;
 
+    /**
+     * Holds the TextField for the movie's length.
+     */
     @FXML
     private TextField aLengthTextField;
 
+    /**
+     * Holds the TextField for the movie's language.
+     */
     @FXML
     private TextField aLanguageTextField;
 
+    /**
+     * Holds the TextField for the movie's genre.
+     */
     @FXML
     private TextField aGenreTextField;
 
+    /**
+     * Holds the TextArea for the movie's description.
+     */
     @FXML
     private TextArea aDescriptionTextArea;
 
+    /**
+     * Holds the ComboBox for the available screening dates.
+     */
     @FXML
     private ComboBox<ScreeningDate> aDateComboBox;
 
+    /**
+     * Holds the ComboBox for the available screening times.
+     */
     @FXML
     private ComboBox<Screening> aTimeComboBox;
 
+    /**
+     * Holds the button used by managers to save their changes.
+     */
     @FXML
     private Button aSaveButton;
 
+    /**
+     * Holds the movie being displayed.
+     */
     private Movie aMovie;
 
+    /**
+     * Holds the user logged in.
+     */
     private User aUser;
 
+    /**
+     * Holds the screening date selected by the user.
+     */
     private ScreeningDate aSelectedDate;
 
+    /**
+     * Holds the screening time selected by the user.
+     */
     private Screening aSelectedTime;
 
+    /**
+     * Initializes the controller.
+     * It populates the time and date ComboBoxes.
+     */
     @FXML
     public void initialize() {
         ScreeningDateList aScreeningDateList = ScreeningDateList.getScreeningDateList();
@@ -86,6 +135,13 @@ public class MovieDetailsController {
         });
     }
 
+    /**
+     * Initializes the Movie Details view with the specified movie.
+     * Additionally, it sets up the view according to the user logged in.
+     *
+     * @param pMovie Movie object for the movie being displayed.
+     * @param pUser User object for the user logged in.
+     */
     public void setMovieDetails(Movie pMovie, User pUser) {
         this.aMovie = pMovie;
 
@@ -102,10 +158,22 @@ public class MovieDetailsController {
         this.aDescriptionTextArea.setText(this.aMovie.getDescription());
     }
 
+    /**
+     * Checks if the user logged in is a manager.
+     *
+     * @param pUser User object to check for the user logged in.
+     * @return True if the user is a manager, false otherwise.
+     */
     private boolean isManager(User pUser) {
         return pUser.getType() == UserType.MANAGER;
     }
 
+    /**
+     * Sets up the page according to the user currently logged in.
+     * Allows the manager to edit the movie's information and hides the save button from customers.
+     *
+     * @param pUser User object for the user logged in.
+     */
     private void managerView(User pUser) {
         if (isManager(pUser)) {
             this.aLengthTextField.setEditable(true);
@@ -124,6 +192,9 @@ public class MovieDetailsController {
         }
     }
 
+    /**
+     * Only displays the screening times for the selected date that are available.
+     */
     private void showtimeAvailability() {
         ObservableList<Screening> availableScreenings = FXCollections.observableArrayList();
 
@@ -136,6 +207,12 @@ public class MovieDetailsController {
         this.aTimeComboBox.setItems(availableScreenings);
     }
 
+    /**
+     * Validates and updates the movie details according to the changes made by the manager.
+     * It ensures the changes do not create conflicts.
+     *
+     * @throws IllegalArgumentException If the movie length entered is 0 or below.
+     */
     @FXML
     protected void onSaveButtonClick() {
         if (this.aLengthTextField.getText().isBlank()) {
@@ -187,11 +264,21 @@ public class MovieDetailsController {
         }
     }
 
+    /**
+     * Displays an error alert containing the specified input validation message.
+     *
+     * @param pException IllegalArgumentException for the error message.
+     */
     private void handleInputError(IllegalArgumentException pException) {
         Alert errorAlert = new Alert(Alert.AlertType.ERROR, "Entered invalid data: " + pException.getMessage());
         errorAlert.showAndWait();
     }
 
+    /**
+     * Opens the Purchase Tickets view for the selected screening.
+     *
+     * @throws IOException If the Purchase Tickets fxml file cannot be loaded.
+     */
     @FXML
     protected void onGetTicketsButtonClick() throws IOException {
         if (this.aSelectedTime == null) {
@@ -213,6 +300,9 @@ public class MovieDetailsController {
         nextStage.showAndWait();
     }
 
+    /**
+     * Closes the Movie Details page and sends the user back to the previous page.
+     */
     @FXML
     protected void onBackButtonClick() {
         Stage stage = (Stage) this.aMovieTitleLabel.getScene().getWindow();

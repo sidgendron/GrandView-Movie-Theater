@@ -4,6 +4,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Represents a screening, which has a movie, a date, a start and end time, as well as a screening room.
@@ -27,6 +28,10 @@ public class Screening {
      * Constant for the time at which screenings end on weekends (2AM).
      */
     private static final LocalTime WEEKEND_END = LocalTime.of(2, 0);
+    /**
+     * Constant for the format of the screening time (h:mm a).
+     */
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("h:mm a");
 
     /**
      * Saves the screening's assigned movie. It cannot be null.
@@ -215,6 +220,15 @@ public class Screening {
     }
 
     /**
+     * Get the formatted screening start and end time (h:mm a).
+     *
+     * @return The formatted screening start and end time as a String object.
+     */
+    public String getFormattedScreeningTime() {
+        return this.aStartDateTime.format(TIME_FORMATTER) + " to " + this.aEndDateTime.format(TIME_FORMATTER);
+    }
+
+    /**
      * Setter method to validate the parameter's value and assign it to {@link Screening#aScreeningRoom}.
      *
      * @param pScreeningRoom ScreeningRoom object for the assigned screening room.
@@ -270,5 +284,15 @@ public class Screening {
      */
     public boolean hasAvailableSeats() {
         return this.aAvailability > 0;
+    }
+
+    /**
+     * String representation of the screening start time.
+     *
+     * @return The screening start time as a String object.
+     */
+    @Override
+    public String toString() {
+        return this.aStartDateTime.format(TIME_FORMATTER);
     }
 }

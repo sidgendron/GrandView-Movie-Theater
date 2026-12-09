@@ -22,8 +22,8 @@ import java.io.IOException;
 /**
  * Controller for the GMV login screen.
  *
- * Authenticates users and directs them to the correct view
- * according to their UserType.
+ * <p>Authenticates users and directs them to the correct view
+ * according to their UserType.</p>
  *
  * @author Keren
  */
@@ -78,17 +78,19 @@ public class LoginManagerController {
 
             } else if (user.getType() == UserType.MANAGER) {
 
+                // Managers are directed to their dashboard.
                 openManagerDashboard();
 
             } else if (user.getType() == UserType.CUSTOMER) {
 
+                // Pass the authenticated customer to the home view.
                 openCustomerHome(user);
             }
         }
     }
 
     /**
-     * Opens the manager dashboard.
+     * Opens the manager dashboard after a successful manager login.
      */
     private void openManagerDashboard() {
 
@@ -106,6 +108,7 @@ public class LoginManagerController {
 
             Stage nextStage = (Stage) loginButton.getScene().getWindow();
 
+            // Replace the login screen with the manager dashboard.
             nextStage.setScene(nextScene);
             nextStage.setTitle(
                     "GrandView Theatre - Manager Dashboard"
@@ -129,7 +132,7 @@ public class LoginManagerController {
     }
 
     /**
-     * Opens the customer home view.
+     * Opens the customer home view after a successful customer login.
      *
      * @param pUser the authenticated customer
      */
@@ -147,12 +150,14 @@ public class LoginManagerController {
 
             HomeController controller = fxmlLoader.getController();
 
+            // Give the home controller the logged-in customer's information.
             controller.setHome(pUser);
 
             Scene nextScene = new Scene(view);
 
             Stage nextStage = (Stage) loginButton.getScene().getWindow();
 
+            // Replace the login screen with the customer home view.
             nextStage.setScene(nextScene);
             nextStage.setTitle("GrandView Theatre - Home");
             nextStage.show();
@@ -175,10 +180,12 @@ public class LoginManagerController {
 
     /**
      * Handles the Create an Account button.
+     * Displays a message because customer registration is not available yet.
      */
     @FXML
     private void handleSignUp() {
 
+        // Let the user know that registration is not ready yet.
         messageLabel.setText(
                 "Customer registration is not available yet."
         );
@@ -190,6 +197,7 @@ public class LoginManagerController {
     @FXML
     private void handleExit() {
 
+        // Close the application when the user chooses to exit.
         Platform.exit();
     }
 }

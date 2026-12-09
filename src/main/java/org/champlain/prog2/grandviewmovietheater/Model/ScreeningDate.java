@@ -114,13 +114,14 @@ public class ScreeningDate {
     }
 
     /**
-     * Checks if the updated movie length causes the screening to overlap with another in the
+     * Checks if the updated movie length causes the screening to overlap with another one in the
      * same screening room.
      *
      * @param pScreening Screening object for the screening being updated.
      * @param pMovieLength int value for the updated movie length.
      * @throws IllegalArgumentException If the screening is null.
      * @throws IllegalArgumentException If the screening doesn't belong to this date.
+     * @throws IllegalArgumentException If the screening is at the same time as another screening (overlap).
      */
     public void validateScreeningLength(Screening pScreening, int pMovieLength) {
         if (pScreening == null) {
@@ -169,11 +170,11 @@ public class ScreeningDate {
     /**
      * The formatted version of the screening date.
      * 
-     * @return The String representation of the formatted version of the screening date.
+     * @return The String representation of the formatted screening date (MMMM d, yyyy).
      */
     @Override
     public String toString() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMMM, yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy");
         return aScreeningDate.format(formatter);
     }
 }

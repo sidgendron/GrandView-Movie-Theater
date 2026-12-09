@@ -180,8 +180,8 @@ public class Screening {
     /**
      * Getter method to calculate and validate the screening's end time value.
      * <p>
-     * The method takes the {@link Screening#aStartDateTime} value and adds to it the movie's length
-     * + 10 minutes (time to prepare for the next screening).
+     *      The method takes the {@link Screening#aStartDateTime} value and adds to it the movie's length
+     *      + 10 minutes (time to prepare for the next screening).
      * </p>
      *
      * @param pMovieLength int value of the movie's length.
@@ -260,7 +260,7 @@ public class Screening {
      *
      * @param pAvailability int value for the availability of a screening.
      * @throws IllegalArgumentException If the availability is negative.
-     * @throws IllegalArgumentException If the availability is greater than the capacity of screening room.
+     * @throws IllegalArgumentException If the availability is greater than the capacity of the screening room.
      */
     public void setAvailability(int pAvailability) {
         if (pAvailability < 0) {

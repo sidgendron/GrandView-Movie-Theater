@@ -3,7 +3,6 @@ package org.champlain.prog2.grandviewmovietheater.Controllers;
 import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -57,7 +56,9 @@ public class MovieDetailsController {
 
     @FXML
     public void initialize() {
-        this.aDateComboBox.setItems(ScreeningDateList.getScreeningDates());
+        ScreeningDateList aScreeningDateList = ScreeningDateList.getScreeningDateList();
+
+        this.aDateComboBox.setItems(aScreeningDateList.getScreeningDates());
 
         this.aDateComboBox.setOnAction(event -> {
             this.aSelectedDate = this.aDateComboBox.getValue();
@@ -163,14 +164,17 @@ public class MovieDetailsController {
 
         try {
             int length = Integer.parseInt(this.aLengthTextField.getText().trim());
-            String language = this.aLanguageTextField.getText().trim();
-            String genre = this.aGenreTextField.getText().trim();
-            String description = this.aDescriptionTextArea.getText().trim();
+
+            if (length <= 0) {
+                throw new IllegalArgumentException("The movie length has to be greater than 0.");
+            }
+
+            ScreeningDateList.getScreeningDateList().validateScreenings(this.aMovie, length);
 
             this.aMovie.setMovieLength(length);
-            this.aMovie.setLanguage(language);
-            this.aMovie.setGenre(genre);
-            this.aMovie.setDescription(description);
+            this.aMovie.setLanguage(this.aLanguageTextField.getText().trim());
+            this.aMovie.setGenre(this.aGenreTextField.getText().trim());
+            this.aMovie.setDescription(this.aDescriptionTextArea.getText().trim());
 
             Alert successfulSaveAlert = new Alert(Alert.AlertType.INFORMATION, "The information was successfully updated!");
             successfulSaveAlert.show();
@@ -189,7 +193,7 @@ public class MovieDetailsController {
     }
 
     @FXML
-    protected void onGetTicketsButtonClick(ActionEvent pEvent) throws IOException {
+    protected void onGetTicketsButtonClick() throws IOException {
         if (this.aSelectedDate == null || this.aSelectedTime == null) {
             Alert selectionError = new Alert(Alert.AlertType.ERROR, "To purchase tickets for the movie, first select a screening date and time.");
             selectionError.showAndWait();

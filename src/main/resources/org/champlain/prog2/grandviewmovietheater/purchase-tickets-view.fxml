@@ -94,7 +94,7 @@
                            </font>
                         </Label>
                         <Text fx:id="aAdultTicketPriceText" strokeType="OUTSIDE" strokeWidth="0.0" text="\$10.00" />
-                        <Button fx:id="aAddAdultTicketButton" mnemonicParsing="false" onAction="#onAddAdultTicketButton" prefHeight="30.0" prefWidth="66.0" style="-fx-background-color: #940011; -fx-font-weight: Bold; -fx-font-family: System; -fx-font-size: 13;" text="Add" textFill="WHITE">
+                        <Button fx:id="aAddAdultTicketButton" mnemonicParsing="false" onAction="#onAddAdultTicketButtonClick" prefHeight="30.0" prefWidth="66.0" style="-fx-background-color: #940011; -fx-font-weight: Bold; -fx-font-family: System; -fx-font-size: 13;" text="Add" textFill="WHITE">
                            <font>
                               <Font name="Franklin Gothic Medium" size="14.0" />
                            </font>

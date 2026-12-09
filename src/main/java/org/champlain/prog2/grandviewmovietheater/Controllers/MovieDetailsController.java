@@ -194,7 +194,7 @@ public class MovieDetailsController {
 
     @FXML
     protected void onGetTicketsButtonClick() throws IOException {
-        if (this.aSelectedDate == null || this.aSelectedTime == null) {
+        if (this.aSelectedTime == null) {
             Alert selectionError = new Alert(Alert.AlertType.ERROR, "To purchase tickets for the movie, first select a screening date and time.");
             selectionError.showAndWait();
             return;
@@ -203,7 +203,7 @@ public class MovieDetailsController {
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("purchase-tickets.fxml"));
         Parent view = fxmlLoader.load();
         PurchaseTicketsController controller = fxmlLoader.getController();
-        controller.setPurchaseTickets(this.aMovie, this.aSelectedDate, this.aSelectedTime, this.aUser);
+        controller.setPurchaseTickets(this.aMovie, this.aSelectedTime, this.aUser);
         Scene nextScene = new Scene(view, 500, 500);
         Stage nextStage = new Stage();
         nextStage.setScene(nextScene);

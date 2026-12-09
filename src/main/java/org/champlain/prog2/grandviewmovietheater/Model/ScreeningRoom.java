@@ -4,27 +4,25 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Represents a screening room at GrandView Movie Theatre.
+ * Represents a screening room in the movie theatre.
+ *
+ * <p>Each room has a room number and a capacity that can be
+ * modified by the manager.</p>
  *
  * @author Keren
- *
- * Rooms are already established and are selected when
- * a manager schedules a screening.
  */
 public class ScreeningRoom {
 
-    /**
-     * Identifies the room by number, same as Screening Room ID.
-     */
     private final int aRoomNumber;
+    private int aCapacity;
 
     /**
      * Creates a screening room.
      *
      * @param pRoomNumber the room number
-     * @throws IllegalArgumentException if the room number is not between 1 and 5
+     * @param pCapacity the maximum number of seats
      */
-    public ScreeningRoom(int pRoomNumber) {
+    public ScreeningRoom(int pRoomNumber, int pCapacity) {
 
         if (pRoomNumber < 1 || pRoomNumber > 5) {
             throw new IllegalArgumentException(
@@ -32,10 +30,11 @@ public class ScreeningRoom {
         }
 
         this.aRoomNumber = pRoomNumber;
+        this.setCapacity(pCapacity);
     }
 
     /**
-     * Gets the room number.
+     * Returns the room number.
      *
      * @return the room number
      */
@@ -44,36 +43,55 @@ public class ScreeningRoom {
     }
 
     /**
-     * Checks whether this room is available for a new screening.
+     * Returns the room capacity.
      *
-     * @param pScreening the screening being scheduled
-     * @param pScreenings the list of existing screenings
-     * @return true if there is no overlapping screening in this room
-     * @throws IllegalArgumentException if the screening or list is null
+     * @return the maximum number of seats
      */
-    public boolean isAvailable(
-            Screening pScreening, List<Screening> pScreenings) {
+    public int getCapacity() {
+        return this.aCapacity;
+    }
 
-        if (pScreening == null || pScreenings == null) {
+    /**
+     * Changes the room capacity.
+     *
+     * @param pCapacity the new capacity
+     */
+    public void setCapacity(int pCapacity) {
+
+        if (pCapacity <= 0) {
             throw new IllegalArgumentException(
-                    "Screening and screening list cannot be null.");
+                    "Room capacity must be greater than zero.");
         }
 
-        // Get the requested screening's start and end date/time.
-        LocalDateTime requestedStart = pScreening.getStartDateTime();
-        LocalDateTime requestedEnd = pScreening.getEndDateTime();
+        this.aCapacity = pCapacity;
+    }
 
-        // Check every screening already scheduled.
+    /**
+     * Checks whether a screening can take place in this room
+     * without overlapping another screening.
+     *
+     * @param pScreening the screening to check
+     * @param pScreenings the existing screenings
+     * @return true if the room is available, false otherwise
+     */
+    public boolean isAvailable(Screening pScreening,
+                               List<Screening> pScreenings) {
+
+        if (pScreening == null || pScreenings == null) {
+            return false;
+        }
+
         for (Screening existingScreening : pScreenings) {
 
-            // Ignore the same screening if it is being updated.
-            if (existingScreening == pScreening) {
+            if (existingScreening == null || existingScreening == pScreening) {
                 continue;
             }
 
-            // Only compare screenings assigned to this room.
             if (existingScreening.getScreeningRoom().getRoomNumber()
                     == this.aRoomNumber) {
+
+                LocalDateTime newStart = pScreening.getStartDateTime();
+                LocalDateTime newEnd = pScreening.getEndDateTime();
 
                 LocalDateTime existingStart =
                         existingScreening.getStartDateTime();
@@ -81,16 +99,15 @@ public class ScreeningRoom {
                 LocalDateTime existingEnd =
                         existingScreening.getEndDateTime();
 
-                // Check whether the two screening times overlap.
-                if (requestedStart.isBefore(existingEnd)
-                        && existingStart.isBefore(requestedEnd)) {
+                boolean overlaps = newStart.isBefore(existingEnd)
+                        && newEnd.isAfter(existingStart);
 
+                if (overlaps) {
                     return false;
                 }
             }
         }
 
-        // No conflicting screening was found so yeah return true.
         return true;
     }
 }

@@ -131,6 +131,87 @@ public final class ImportHelper {
             );
 
             movieList.addMovie(minionsAndMonsters);
+
+            // ======================================================
+            // MOVIE 5 - THE DEVIL WEARS PRADA
+            // ======================================================
+
+            Movie theDevilWearsPrada = new Movie(
+                    5,
+                    "The Devil Wears Prada",
+                    "Comedy-Drama",
+                    "English",
+                    109,
+                    "Andy Sachs is a recent college graduate who lands a job as an assistant to Miranda Priestly, " +
+                            "the powerful and demanding editor-in-chief of a major fashion magazine. Although Andy " +
+                            "knows very little about the fashion industry, she soon discovers that succeeding in this " +
+                            "competitive workplace requires more than hard work. As the pressure increases, she must " +
+                            "decide how much she is willing to sacrifice for her career.",
+                    ImportHelper.class.getResource("/org/champlain/prog2/grandviewmovietheater/Images/movie5.png").toExternalForm()
+            );
+
+            movieList.addMovie(theDevilWearsPrada);
+
+
+         // ======================================================
+         // MOVIE 6 - MYSTERIOUS SKIN
+         // ======================================================
+
+            Movie mysteriousSkin = new Movie(
+                    6,
+                    "Mysterious Skin",
+                    "Drama",
+                    "English",
+                    99,
+                    "Years after a troubling experience during their childhood, two young men follow very different " +
+                            "paths as they try to understand their past. Brian struggles with missing memories, while " +
+                            "Neil attempts to move forward with his life. Their stories eventually connect, exploring " +
+                            "the lasting effects of childhood trauma, memory, identity, and the search for understanding.",
+                    ImportHelper.class.getResource("/org/champlain/prog2/grandviewmovietheater/Images/movie6.png").toExternalForm()
+            );
+
+            movieList.addMovie(mysteriousSkin);
+
+
+            // ======================================================
+            // MOVIE 7 - DISTURBIA
+            // ======================================================
+
+            Movie disturbia = new Movie(
+                    7,
+                    "Disturbia",
+                    "Thriller",
+                    "English",
+                    105,
+                    "After getting into trouble, teenager Kale Brecht is placed under house arrest and must remain " +
+                            "at home. With limited ways to entertain himself, he begins watching the activities of his " +
+                            "neighbours. What starts as harmless curiosity soon turns into a frightening mystery when " +
+                            "Kale becomes convinced that someone living nearby may be hiding a dangerous secret.",
+                    ImportHelper.class.getResource("/org/champlain/prog2/grandviewmovietheater/Images/movie7.png").toExternalForm()
+            );
+
+            movieList.addMovie(disturbia);
+
+
+            // ======================================================
+            // MOVIE 8 - THE HUNGER GAMES
+            // ======================================================
+
+            Movie theHungerGames = new Movie(
+                    8,
+                    "The Hunger Games",
+                    "Science Fiction",
+                    "English",
+                    142,
+                    "In a dystopian future, the nation of Panem forces each of its districts to send young representatives " +
+                            "to participate in an annual televised competition. When her younger sister is selected, " +
+                            "Katniss Everdeen volunteers to take her place. Alongside fellow tribute Peeta Mellark, " +
+                            "Katniss must face difficult challenges while questioning the authority and cruelty of the " +
+                            "society controlling the competition.",
+                    ImportHelper.class.getResource("/org/champlain/prog2/grandviewmovietheater/Images/movie8.png").toExternalForm()
+            );
+
+            movieList.addMovie(theHungerGames);
         }
 
         return movieList;

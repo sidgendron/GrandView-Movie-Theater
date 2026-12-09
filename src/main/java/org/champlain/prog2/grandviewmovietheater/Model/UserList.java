@@ -128,5 +128,16 @@ public class UserList {
 
         return null;
     }
+
+    public int getNewUserId() {
+        int max = 0;
+
+        for (User user : aUsers) {
+            if (user.getUserId() > max)
+                max = user.getUserId();
+        }
+
+        return max;
+    }
 }
 

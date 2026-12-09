@@ -46,10 +46,6 @@ public class Screening {
      */
     private LocalDateTime aStartDateTime;
     /**
-     * Saves the screening's end time. It cannot be null or after midnight during the week/2AM during the weekend.
-     */
-    private LocalDateTime aEndDateTime;
-    /**
      * Saves the screening's assigned screening room. It cannot be null.
      */
     private ScreeningRoom aScreeningRoom;
@@ -60,8 +56,7 @@ public class Screening {
 
     /**
      * Constructor to create a new instance of Screening.
-     * It calls each parameter's respective setter method to assign the object's attributes, as well
-     * as the end time's setter method to assign it a value.
+     * It calls each parameter's respective setter method to assign the object's attributes.
      *
      * @param pMovie Movie object for the assigned movie.
      * @param pScreeningDate ScreeningDate object for the date.
@@ -72,8 +67,10 @@ public class Screening {
         this.setMovie(pMovie);
         this.setScreeningDate(pScreeningDate);
         this.setStartDateTime(pStartTime);
-        this.setEndDateTime();
         this.setScreeningRoom(pScreeningRoom);
+
+        this.getEndDateTime(this.aMovie.getMovieLength());
+
         this.aAvailability = this.aScreeningRoom.getCapacity();
     }
 
@@ -181,33 +178,40 @@ public class Screening {
     }
 
     /**
-     * Setter method for the end time.
+     * Getter method to calculate and validate the screening's end time value.
      * <p>
-     * The method takes the {@link Screening#aStartDateTime} value and adds to it the {@link Screening#aMovie} length
-     * + 10 minutes (time to prepare for the next screening). Then, assigns the result to {@link Screening#aEndDateTime}.
+     * The method takes the {@link Screening#aStartDateTime} value and adds to it the movie's length
+     * + 10 minutes (time to prepare for the next screening).
      * </p>
      *
+     * @param pMovieLength int value of the movie's length.
+     * @return The screening's end time as a LocalDateTime object.
+     * @throws IllegalArgumentException If the movie length is 0 or below.
      * @throws IllegalArgumentException If the screening ends after 2AM during the weekend.
      * @throws IllegalArgumentException If the screening ends after midnight during the week.
      */
-    private void setEndDateTime() {
-        int movieLength = this.aMovie.getMovieLength();
+    public LocalDateTime getEndDateTime(int pMovieLength) {
+        if (pMovieLength <= 0) {
+            throw new IllegalArgumentException("The movie length cannot be 0 or below.");
+        }
 
-        this.aEndDateTime = this.aStartDateTime.plusMinutes(movieLength + 10);
+        LocalDateTime endDateTime = this.aStartDateTime.plusMinutes(pMovieLength + 10);
 
-        LocalDate screeningDate = aScreeningDate.getScreeningDate();
+        LocalDate screeningDate = this.aScreeningDate.getScreeningDate();
         LocalDateTime weekendEndTime = screeningDate.plusDays(1).atTime(WEEKEND_END);
         LocalDateTime weekEndTime = screeningDate.plusDays(1).atTime(WEEK_END);
 
         if (isWeekend()) {
-            if (aEndDateTime.isAfter(weekendEndTime)) {
+            if (endDateTime.isAfter(weekendEndTime)) {
                 throw new IllegalArgumentException("Weekend screenings cannot end after 2AM.");
             }
         } else {
-            if (aEndDateTime.isAfter(weekEndTime)) {
+            if (endDateTime.isAfter(weekEndTime)) {
                 throw new IllegalArgumentException("Week screenings cannot end after midnight.");
             }
         }
+
+        return endDateTime;
     }
 
     /**
@@ -216,7 +220,7 @@ public class Screening {
      * @return The end time as a LocalDateTime object.
      */
     public LocalDateTime getEndDateTime() {
-        return this.aEndDateTime;
+        return this.getEndDateTime(this.aMovie.getMovieLength());
     }
 
     /**
@@ -225,7 +229,7 @@ public class Screening {
      * @return The formatted screening start and end time as a String object.
      */
     public String getFormattedScreeningTime() {
-        return this.aStartDateTime.format(TIME_FORMATTER) + " to " + this.aEndDateTime.format(TIME_FORMATTER);
+        return this.aStartDateTime.format(TIME_FORMATTER) + " to " + this.getEndDateTime().format(TIME_FORMATTER);
     }
 
     /**

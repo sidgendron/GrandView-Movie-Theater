@@ -21,7 +21,7 @@ import org.champlain.prog2.grandviewmovietheater.Model.*;
  * System.out.println(movieList.getMovies().size());
  * }</pre>
  *
- * @author Keren
+ * @author Keren, Sydney
  * @version 1.0
  */
 public final class ImportHelper {
@@ -37,7 +37,7 @@ public final class ImportHelper {
      * preconfigured collection of movies.
      *
      * <p>The initial collection includes four movies from different
-     * genres, including drama, action, comedy, and science fiction.</p>
+     * genres, including action, comedy, and fantasy.</p>
      *
      * <p>The movies are only imported when the movie list is empty,
      * preventing the default collection from being added repeatedly
@@ -56,173 +56,81 @@ public final class ImportHelper {
         if (movieList.getMovies().isEmpty()) {
 
             // ======================================================
-            // MOVIE 1 - CHIWAWA
+            // MOVIE 1 - PIRATES OF THE CARIBBEAN: DEAD MAN'S CHEST
             // ======================================================
 
-            Movie chiwawa = new Movie(
+            Movie piratesOfTheCaribbean = new Movie(
                     1,
-                    "Chiwawa",
-                    "Drama",
-                    "Japanese",
-                    104,
-                    "Chiwawa follows a group of young friends living in "
-                            + "Tokyo whose seemingly carefree lifestyle hides "
-                            + "complicated relationships, personal struggles, and "
-                            + "uncertainties about their identities. The story "
-                            + "explores friendship, youth culture, social "
-                            + "expectations, and the differences between how people "
-                            + "present themselves to others and how they feel "
-                            + "inside. Through its characters and their "
-                            + "interactions, the film presents a reflection on "
-                            + "modern urban life and the search for belonging.",
-                    null
+                    "Pirates of the Caribbean: Dead Man's Chest",
+                    "Action",
+                    "English",
+                    151,
+                    "Captain Jack Sparrow has a blood debt to pay: he owes his soul to ghastly Davy Jones unless" +
+                               " he can cheat death — and eternal damnation — by seizing the fabled \"Dead Man's Chest.\" Tremble" +
+                               " in terror as the mighty \"Kraken\" roars from the ocean depths to split planks, crush hulls and snap" +
+                               " bones. Contains tobacco depictions.",
+                    ImportHelper.class.getResource("/org/champlain/prog2/grandviewmovietheater/Images/movie1.png").toExternalForm()
             );
 
-            movieList.addMovie(chiwawa);
+            movieList.addMovie(piratesOfTheCaribbean);
 
             // ======================================================
-            // MOVIE 2 - AVENGERS: DOOMSDAY
+            // MOVIE 2 - BEVERLY HILLS CHIHUAHUA 3: VIVA LA FIESTA!
             // ======================================================
 
-            Movie avengersDoomsday = new Movie(
+            Movie beverlyHillsChihuahua = new Movie(
                     2,
-                    "Avengers: Doomsday",
-                    "Superhero / Action / Science Fiction",
+                    "Beverly Hills Chihuahua 3: Viva la Fiesta!",
+                    "Comedy",
                     "English",
-                    0,
-                    "Avengers: Doomsday is an upcoming superhero film set in the "
-                            + "Marvel Cinematic Universe. The story brings together "
-                            + "different heroes and teams as they face a major threat "
-                            + "that could affect the future of their world. The film "
-                            + "features the return of familiar Marvel characters and "
-                            + "introduces new connections between different superhero "
-                            + "groups. With its large-scale conflict, powerful characters, "
-                            + "and unexpected alliances, the movie continues the wider "
-                            + "Marvel storyline and explores the challenges of protecting "
-                            + "the world when the heroes face an enemy unlike anything "
-                            + "they have encountered before.",
-                    null
+                    89,
+                    "Papi is back and ready to party...and you're invited to this ultimate celebration of friendship and family!" +
+                               " Join Papi (George Lopez) and his two- and four-legged family as they move into a posh Beverly Hills hotel, complete" +
+                               " with a luxurious doggy spa. But there’s trouble in puppy paradise when Rosa, the littlest member of the pack, feels" +
+                               " less special than ever. Now it’s up to Papi to help Rosa find – and celebrate – her inner strength, which turns out to" +
+                               " be bigger than she ever dreamed. Overflowing with laughter, love and excitement, this is tail-wagging fun for the whole" +
+                               " family.",
+                    ImportHelper.class.getResource("/org/champlain/prog2/grandviewmovietheater/Images/movie2.png").toExternalForm()
             );
 
-            movieList.addMovie(avengersDoomsday);
+            movieList.addMovie(beverlyHillsChihuahua);
 
             // ======================================================
-            // MOVIE 3 - THE DEVIL WEARS PRADA
+            // MOVIE 3 - ALL DOGS GO TO HEAVEN
             // ======================================================
 
-            Movie devilWearsPrada = new Movie(
+            Movie allDogsGoToHeaven = new Movie(
                     3,
-                    "The Devil Wears Prada",
-                    "Comedy / Drama",
+                    "All Dogs Go To Heaven",
+                    "Fantasy",
                     "English",
-                    109,
-                    "The Devil Wears Prada follows Andy Sachs, a young "
-                            + "journalism graduate who lands a job as an assistant "
-                            + "to Miranda Priestly, the powerful and demanding "
-                            + "editor of a major fashion magazine. Although Andy "
-                            + "has little interest in the fashion industry at "
-                            + "first, she gradually becomes immersed in its "
-                            + "competitive environment. As she faces demanding "
-                            + "expectations and challenging professional situations, "
-                            + "she must consider what success means to her and "
-                            + "how much she is willing to change to achieve her "
-                            + "career ambitions. The film explores ambition, "
-                            + "workplace pressure, friendship, and personal values.",
-                    null
+                    84,
+                    "Charles B. Barkin, a roguish German Shepherd, has the charm of a con man and the heart of a marshmallow. Out for revenge" +
+                               " against his double-crossing former partner, a Pit Bull known as Carface, Charlie finds himself guardian to a lonely little" +
+                               " orphan named Anne-Marie whose ability to talk to animals leads this unlikely pair on an adventure packed with thrills, laughs," +
+                               " tears and true love.",
+                    ImportHelper.class.getResource("/org/champlain/prog2/grandviewmovietheater/Images/movie3.png").toExternalForm()
             );
 
-            movieList.addMovie(devilWearsPrada);
+            movieList.addMovie(allDogsGoToHeaven);
 
             // ======================================================
-            // MOVIE 4 - THE HUNGER GAMES
+            // MOVIE 4 - MINIONS & MONSTERS
             // ======================================================
 
-            Movie hungerGames = new Movie(
+            Movie minionsAndMonsters = new Movie(
                     4,
-                    "The Hunger Games",
-                    "Science Fiction / Adventure",
-                    "English",
-                    142,
-                    "The Hunger Games takes place in Panem, a society "
-                            + "divided into districts and controlled by a powerful "
-                            + "government. Every year, young representatives from "
-                            + "each district are selected to participate in a "
-                            + "televised competition designed to reinforce the "
-                            + "government's authority. When Katniss Everdeen "
-                            + "volunteers to take her younger sister's place, she "
-                            + "must enter an unfamiliar and highly challenging "
-                            + "environment. Alongside the other participants, "
-                            + "she faces difficult decisions that test her "
-                            + "strength, intelligence, and determination. The "
-                            + "film explores survival, inequality, courage, "
-                            + "sacrifice, and resistance against oppression.",
-                    null
-            );
-
-            movieList.addMovie(hungerGames);
-
-            // MOVIE 5 - THE PRINCESS DIARIES
-            Movie princessDiaries = new Movie(
-                    5,
-                    "The Princess Diaries",
-                    "Comedy / Family / Romance",
-                    "English",
-                    115,
-                    "The Princess Diaries follows Mia Thermopolis, an ordinary "
-                            + "teenager living in San Francisco who discovers that she "
-                            + "is actually the princess of a small European country. "
-                            + "Her life changes when her grandmother, Queen Clarisse, "
-                            + "visits and begins preparing her for royal responsibilities. "
-                            + "Mia struggles to balance school, friendships, family, and "
-                            + "her unexpected royal identity. As she learns about the "
-                            + "world of royalty, she also discovers the importance of "
-                            + "confidence, responsibility, and staying true to herself.",
-                    null
-            );
-            movieList.addMovie(princessDiaries);
-
-
-            // MOVIE 6 - SHREK
-            Movie shrek = new Movie(
-                    6,
-                    "Shrek",
-                    "Animation / Comedy / Fantasy",
+                    "Minions & Monsters",
+                    "Comedy",
                     "English",
                     90,
-                    "Shrek is an animated comedy about an ogre who enjoys living "
-                            + "alone in his peaceful swamp. His quiet life is interrupted "
-                            + "when several fairy-tale characters are sent to live on his "
-                            + "property. To get his home back, Shrek makes a deal with "
-                            + "Lord Farquaad and agrees to rescue Princess Fiona from a "
-                            + "tower guarded by a dragon. During the journey, he is joined "
-                            + "by a talkative donkey who becomes his unexpected companion. "
-                            + "The adventure explores friendship, acceptance, and looking "
-                            + "beyond appearances through humour and memorable characters.",
-                    null
+                    "“Minions & Monsters” is the third Minions prequel and seventh entry in the Despicable Me franchise. The film follows James, Henry," +
+                               " Ed, and other Minions as they navigate early Hollywood, struggle with the transition from silent films to sound, and inadvertently" +
+                               " summon monsters using a spellbook from a former villain.",
+                    ImportHelper.class.getResource("/org/champlain/prog2/grandviewmovietheater/Images/movie4.png").toExternalForm()
             );
-            movieList.addMovie(shrek);
 
-
-           // MOVIE 7 - TANGLED
-            Movie tangled = new Movie(
-                    7,
-                    "Tangled",
-                    "Animation / Adventure / Musical",
-                    "English",
-                    100,
-                    "Tangled is an animated adventure about Rapunzel, a young "
-                            + "princess who has spent her entire life hidden inside a "
-                            + "tower because of her magical golden hair. Curious about "
-                            + "the world outside, she dreams of discovering the mysterious "
-                            + "lights that appear in the sky every year on her birthday. "
-                            + "When a charming thief named Flynn Rider unexpectedly enters "
-                            + "her tower, Rapunzel convinces him to help her explore the "
-                            + "outside world. Together, they experience exciting adventures "
-                            + "and learn about trust, courage, independence, and the "
-                            + "importance of discovering one's true identity.",
-                    null
-            );
-            movieList.addMovie(tangled);
+            movieList.addMovie(minionsAndMonsters);
         }
 
         return movieList;

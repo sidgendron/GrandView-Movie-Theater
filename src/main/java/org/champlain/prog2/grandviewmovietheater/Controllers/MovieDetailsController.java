@@ -1,11 +1,11 @@
 package org.champlain.prog2.grandviewmovietheater.Controllers;
 
+import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -13,6 +13,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
 import org.champlain.prog2.grandviewmovietheater.Model.*;
 
@@ -111,12 +112,14 @@ public class MovieDetailsController {
             this.aGenreTextField.setEditable(true);
             this.aDescriptionTextArea.setEditable(true);
             this.aSaveButton.setVisible(true);
+            this.aSaveButton.setManaged(true);
         } else {
             this.aLengthTextField.setEditable(false);
             this.aLanguageTextField.setEditable(false);
             this.aGenreTextField.setEditable(false);
             this.aDescriptionTextArea.setEditable(false);
             this.aSaveButton.setVisible(false);
+            this.aSaveButton.setManaged(false);
         }
     }
 
@@ -159,10 +162,22 @@ public class MovieDetailsController {
         }
 
         try {
-            this.aMovie.setMovieLength(Integer.parseInt(this.aLengthTextField.getText().trim()));
-            this.aMovie.setLanguage(this.aLanguageTextField.getText().trim());
-            this.aMovie.setGenre(this.aGenreTextField.getText().trim());
-            this.aMovie.setDescription(this.aDescriptionTextArea.getText().trim());
+            int length = Integer.parseInt(this.aLengthTextField.getText().trim());
+            String language = this.aLanguageTextField.getText().trim();
+            String genre = this.aGenreTextField.getText().trim();
+            String description = this.aDescriptionTextArea.getText().trim();
+
+            this.aMovie.setMovieLength(length);
+            this.aMovie.setLanguage(language);
+            this.aMovie.setGenre(genre);
+            this.aMovie.setDescription(description);
+
+            Alert successfulSaveAlert = new Alert(Alert.AlertType.INFORMATION, "The information was successfully updated!");
+            successfulSaveAlert.show();
+
+            PauseTransition delay = new PauseTransition(Duration.seconds(5));
+            delay.setOnFinished(event -> successfulSaveAlert.close());
+            delay.play();
         } catch (IllegalArgumentException e) {
             handleInputError(e);
         }
@@ -176,7 +191,7 @@ public class MovieDetailsController {
     @FXML
     protected void onGetTicketsButtonClick(ActionEvent pEvent) throws IOException {
         if (this.aSelectedDate == null || this.aSelectedTime == null) {
-            Alert selectionError = new Alert(Alert.AlertType.ERROR, "To purchase tickets for the movie, you must first select a date and a time.");
+            Alert selectionError = new Alert(Alert.AlertType.ERROR, "To purchase tickets for the movie, first select a screening date and time.");
             selectionError.showAndWait();
             return;
         }

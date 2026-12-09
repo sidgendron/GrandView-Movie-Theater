@@ -64,6 +64,27 @@ public class ScreeningDateList {
     }
 
     /**
+     * Check if the movie's updated length causes any of its screenings to become invalid.
+     *
+     * @param pMovie Movie object for the movie being updated.
+     * @param pLength int value for the update movie length.
+     * @throws IllegalArgumentException If the movie is null.
+     */
+    public void validateScreenings(Movie pMovie, int pMovieLength) {
+        if (pMovie == null) {
+            throw new IllegalArgumentException("The movie cannot be null.");
+        }
+
+        for (ScreeningDate screeningDate : this.aScreeningDates) {
+            for (Screening screening : screeningDate.getScreenings()) {
+                if (screening.getMovie().equals(pMovie)) {
+                    screeningDate.validateScreeningLength(screening, pMovieLength);
+                }
+            }
+        }
+    }
+
+    /**
      * Remove a date from the list of screening dates.
      * .
      * @param pScreeningDate ScreeningDate object for the date to remove.

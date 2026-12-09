@@ -1,21 +1,21 @@
 package org.champlain.prog2.grandviewmovietheater.Controllers;
 
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
 import org.champlain.prog2.grandviewmovietheater.Model.*;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class HomeController {
     @FXML
@@ -29,8 +29,6 @@ public class HomeController {
 
     @FXML
     private Button aDeleteButton;
-
-    private MovieList aMovieList;
 
     private User aUser;
 
@@ -69,16 +67,20 @@ public class HomeController {
         if (isManager(pUser)) {
             this.aInformationLabel.setText("Double click on a movie to view and edit its details.");
             this.aAddButton.setVisible(true);
+            this.aAddButton.setManaged(true);
             this.aDeleteButton.setVisible(true);
+            this.aDeleteButton.setManaged(true);
         } else {
             this.aInformationLabel.setText("Our list of currently available movies!");
             this.aAddButton.setVisible(false);
+            this.aAddButton.setManaged(false);
             this.aDeleteButton.setVisible(false);
+            this.aDeleteButton.setManaged(false);
         }
     }
 
     private void displayMovies() {
-        this.aMovieListView.setItems(this.aMovieList.getMovies());
+        this.aMovieListView.setItems(MovieList.getMovies());
     }
 
     @FXML
@@ -103,38 +105,51 @@ public class HomeController {
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("loginmanager.fxml"));
         Parent view = fxmlLoader.load();
         Scene nextScene = new Scene(view, 500, 500);
-        Stage nextStage = new Stage();
+        Stage nextStage = (Stage) this.aMovieListView.getScene().getWindow();
         nextStage.setScene(nextScene);
         nextStage.setTitle("Login");
-        nextStage.initModality(Modality.WINDOW_MODAL);
-        nextStage.initOwner(this.aMovieListView.getScene().getWindow());
-        nextStage.showAndWait();
     }
 
     @FXML
     protected void onAddButtonClick(ActionEvent pEvent) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("managemovies.fxml"));
-        Parent view = fxmlLoader.load();
-        Scene nextScene = new Scene(view, 500, 500);
-        Stage nextStage = new Stage();
-        nextStage.setScene(nextScene);
-        nextStage.setTitle("Manage Movies");
-        nextStage.initModality(Modality.WINDOW_MODAL);
-        nextStage.initOwner(((Node) pEvent.getSource()).getScene().getWindow());
-        nextStage.showAndWait();
+        if (isManager(aUser)) {
+            FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("managemovies.fxml"));
+            Parent view = fxmlLoader.load();
+            Scene nextScene = new Scene(view, 500, 500);
+            Stage nextStage = new Stage();
+            nextStage.setScene(nextScene);
+            nextStage.setTitle("Manage Movies");
+            nextStage.initModality(Modality.WINDOW_MODAL);
+            nextStage.initOwner(((Node) pEvent.getSource()).getScene().getWindow());
+            nextStage.showAndWait();
 
-        this.aMovieListView.refresh();
+            this.aMovieListView.refresh();
+        }
     }
 
     @FXML
     protected void onDeleteButtonClick() {
-        Movie selected = this.aMovieListView.getSelectionModel().getSelectedItem();
+        if (isManager(aUser)) {
+            Movie selected = this.aMovieListView.getSelectionModel().getSelectedItem();
 
-        if (selected != null) {
-            this.aMovieList.removeMovie(selected);
-        } else {
-            Alert selectionError = new Alert(Alert.AlertType.ERROR, "Please choose a movie first.");
-            selectionError.showAndWait();
+            if (selected != null) {
+                Alert deletionConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to delete the movie " + selected.getTitle() + "?");
+                Optional<ButtonType> result = deletionConfirmation.showAndWait();
+
+                if (result.isPresent() && result.get() == ButtonType.OK) {
+                    MovieList.removeMovie(selected);
+
+                    Alert successfulDeleteAlert = new Alert(Alert.AlertType.INFORMATION, "The movie was successfully deleted!");
+                    successfulDeleteAlert.show();
+
+                    PauseTransition delay = new PauseTransition(Duration.seconds(5));
+                    delay.setOnFinished(event -> successfulDeleteAlert.close());
+                    delay.play();
+                }
+            } else {
+                Alert selectionError = new Alert(Alert.AlertType.ERROR, "Please choose a movie first.");
+                selectionError.showAndWait();
+            }
         }
     }
 

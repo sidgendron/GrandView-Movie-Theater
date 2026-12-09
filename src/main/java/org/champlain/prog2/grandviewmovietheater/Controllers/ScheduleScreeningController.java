@@ -344,6 +344,7 @@ public class ScheduleScreeningController {
             return;
         }
 
+        // Remove the old screening when editing.
         if (this.aSelectedScreening != null) {
 
             ScreeningDate oldDate =
@@ -351,15 +352,20 @@ public class ScheduleScreeningController {
 
             oldDate.removeScreening(this.aSelectedScreening);
 
-            if (oldDate.getScreenings().isEmpty()) {
-                ScreeningDateList.removeScreeningDate(oldDate);
+            // Keep the date if the replacement screening uses that same date.
+            if (oldDate.getScreenings().isEmpty()
+                    && !oldDate.getScreeningDate().equals(selectedDate)) {
+
+                ScreeningDateList.getScreeningDateList()
+                        .removeScreeningDate(oldDate);
             }
         }
 
         try {
 
             if (newDate) {
-                ScreeningDateList.addScreeningDate(targetDate);
+                ScreeningDateList.getScreeningDateList()
+                        .addScreeningDate(targetDate);
             }
 
             targetDate.addScreening(newScreening);
@@ -387,7 +393,7 @@ public class ScheduleScreeningController {
     private ScreeningDate findScreeningDate(LocalDate pDate) {
 
         for (ScreeningDate screeningDate
-                : ScreeningDateList.getScreeningDates()) {
+                : ScreeningDateList.getScreeningDateList().getScreeningDates()) {
 
             if (screeningDate.getScreeningDate().equals(pDate)) {
                 return screeningDate;
@@ -407,7 +413,7 @@ public class ScheduleScreeningController {
         List<Screening> allScreenings = new ArrayList<>();
 
         for (ScreeningDate screeningDate
-                : ScreeningDateList.getScreeningDates()) {
+                : ScreeningDateList.getScreeningDateList().getScreeningDates()) {
 
             allScreenings.addAll(screeningDate.getScreenings());
         }
@@ -424,7 +430,7 @@ public class ScheduleScreeningController {
     }
 
     /**
-     * Opens the Manage Screenings view.
+     * Opens the Manage Screenings view and restores the selected movie.
      */
     private void openManageScreeningsView() {
 
@@ -436,6 +442,10 @@ public class ScheduleScreeningController {
             );
 
             Parent view = loader.load();
+
+            // Pass the selected movie to the Manage Screenings controller.
+            ManageScreeningsController controller = loader.getController();
+            controller.setMovie(this.movieComboBox.getValue());
 
             Stage stage = (Stage) backButton.getScene().getWindow();
 

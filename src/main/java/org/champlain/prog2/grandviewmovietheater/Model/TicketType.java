@@ -4,32 +4,23 @@ import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 
 /**
- * Determines adult and child ticket prices based on the screening day.
+ * Determines ticket prices based on the screening day and admission type.
  *
  * @author Keren
  */
 public class TicketType {
 
-    /**
-     * The percentage of the adult ticket price charged for children.
-     */
     private static final double CHILD_ADMISSION = 0.6;
 
-    /**
-     * The price of a child ticket.
-     */
     private double aChildTicket;
-
-    /**
-     * The price of an adult ticket.
-     */
     private double aAdultTicket;
+    private AdmissionType aAdmissionType;
 
     /**
-     * Creates ticket prices based on the screening date and time.
+     * Creates ticket prices based on the screening date.
      *
-     * @param pScreeningDateTime the date and time of the screening
-     * @throws IllegalArgumentException if the screening date is null
+     * @param pScreeningDateTime the screening date and time
+     * @throws IllegalArgumentException if the date is null
      */
     public TicketType(LocalDateTime pScreeningDateTime) {
         if (pScreeningDateTime == null) {
@@ -39,7 +30,6 @@ public class TicketType {
 
         DayOfWeek screeningDay = pScreeningDateTime.getDayOfWeek();
 
-        // Apply weekend or weekday ticket prices.
         if (screeningDay == DayOfWeek.SATURDAY
                 || screeningDay == DayOfWeek.SUNDAY) {
             weekendAdmission();
@@ -49,7 +39,25 @@ public class TicketType {
     }
 
     /**
-     * Sets the ticket prices for weekend screenings.
+     * Creates a ticket for a specific admission type.
+     *
+     * @param pScreeningDateTime the screening date and time
+     * @param pAdmissionType the admission category
+     */
+    public TicketType(LocalDateTime pScreeningDateTime,
+                      AdmissionType pAdmissionType) {
+        this(pScreeningDateTime);
+
+        if (pAdmissionType == null) {
+            throw new IllegalArgumentException(
+                    "The admission type cannot be null.");
+        }
+
+        this.aAdmissionType = pAdmissionType;
+    }
+
+    /**
+     * Sets weekend ticket prices.
      */
     private void weekendAdmission() {
         this.aAdultTicket = 15.00;
@@ -57,7 +65,7 @@ public class TicketType {
     }
 
     /**
-     * Sets the ticket prices for weekday screenings.
+     * Sets weekday ticket prices.
      */
     private void weekAdmission() {
         this.aAdultTicket = 10.00;
@@ -65,19 +73,18 @@ public class TicketType {
     }
 
     /**
-     * Gets the price for the selected ticket category.
+     * Gets the price for the selected admission type.
      *
-     * @param pCategory the selected ticket category
-     * @return the corresponding ticket price
-     * @throws IllegalArgumentException if the category is null
+     * @param pAdmissionType the admission category
+     * @return the ticket price
      */
-    public double getTicketPrice(TicketCategory pCategory) {
-        if (pCategory == null) {
+    public double getTicketPrice(AdmissionType pAdmissionType) {
+        if (pAdmissionType == null) {
             throw new IllegalArgumentException(
-                    "The ticket category cannot be null.");
+                    "The admission type cannot be null.");
         }
 
-        if (pCategory == TicketCategory.ADULT) {
+        if (pAdmissionType == AdmissionType.ADULT) {
             return this.aAdultTicket;
         }
 
@@ -100,5 +107,23 @@ public class TicketType {
      */
     public double getChildTicket() {
         return this.aChildTicket;
+    }
+
+    /**
+     * Gets the admission type of this ticket.
+     *
+     * @return the admission type
+     */
+    public AdmissionType getAdmissionType() {
+        return this.aAdmissionType;
+    }
+
+    /**
+     * Gets the price of this ticket.
+     *
+     * @return the selected ticket price
+     */
+    public double getPrice() {
+        return getTicketPrice(this.aAdmissionType);
     }
 }

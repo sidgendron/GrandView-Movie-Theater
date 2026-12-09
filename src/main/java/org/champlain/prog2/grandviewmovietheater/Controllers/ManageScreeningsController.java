@@ -150,7 +150,7 @@ public class ManageScreeningsController {
 
         // Find every date that has a screening for this movie.
         for (ScreeningDate screeningDate
-                : ScreeningDateList.getScreeningDates()) {
+                : ScreeningDateList.getScreeningDateList().getScreeningDates()) {
 
             for (Screening screening : screeningDate.getScreenings()) {
 
@@ -300,7 +300,8 @@ public class ManageScreeningsController {
 
         // Remove the date if it no longer contains any screenings.
         if (this.aSelectedDate.getScreenings().isEmpty()) {
-            ScreeningDateList.removeScreeningDate(this.aSelectedDate);
+            ScreeningDateList.getScreeningDateList()
+                    .removeScreeningDate(this.aSelectedDate);
         }
 
         showInformation("Screening deleted successfully.");

@@ -1,121 +1,232 @@
-package org.champlain.prog2.grandviewmovietheater.Model;
+package org.champlain.prog2.grandviewmovietheater.Controllers;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
+import org.champlain.prog2.grandviewmovietheater.Model.Movie;
+import org.champlain.prog2.grandviewmovietheater.Model.MovieList;
+
+import java.io.File;
+import java.io.IOException;
 
 /**
- * Singleton list of all movies available at GMV.
- * Only one instance of the class exists in the whole application
- * so all classes share the same movie collection.
+ * Controls the Add Movie view.
+ * This controller allows the manager to enter movie details,
+ * choose a poster, and add a new movie to the collection.
  *
  * @author Keren
  */
-public class MovieList {
+public class AddMovieController {
+
+    @FXML
+    private TextField movieIdField;
+
+    @FXML
+    private TextField titleField;
+
+    @FXML
+    private TextField genreField;
+
+    @FXML
+    private TextField languageField;
+
+    @FXML
+    private TextField lengthField;
+
+    @FXML
+    private TextArea descriptionArea;
+
+    @FXML
+    private ImageView movieImageView;
+
+    @FXML
+    private Button chooseImageButton;
+
+    @FXML
+    private Button backButton;
+
+    @FXML
+    private Button addMovieButton;
+
+    private File selectedImageFile;
 
     /**
-     * The single instance of this class.
+     * Opens a file chooser to select a movie poster.
      */
-    private static MovieList aInstance;
+    @FXML
+    private void handleChooseImage() {
 
-    /**
-     * The list of movies. Observable so the ListView updates automatically.
-     */
-    private final ObservableList<Movie> aMovies;
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choose Movie Poster");
 
-    /**
-     * Private constructor to prevent creating another instance.
-     */
-    private MovieList() {
-        this.aMovies = FXCollections.observableArrayList();
-    }
+        // Only allow common image formats for movie posters.
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter(
+                        "Image Files", "*.png", "*.jpg", "*.jpeg"
+                )
+        );
 
-    /**
-     * Gets the single instance of MovieList, creating it if needed.
-     *
-     * @return the single MovieList instance
-     */
-    public static MovieList getMovieList() {
-        if (aInstance == null) {
-            aInstance = new MovieList();
+        Stage stage = (Stage) chooseImageButton.getScene().getWindow();
+
+        // Remember the selected image so it can be saved with the movie.
+        this.selectedImageFile = fileChooser.showOpenDialog(stage);
+
+        if (this.selectedImageFile != null) {
+            Image image = new Image(
+                    this.selectedImageFile.toURI().toString()
+            );
+
+            // Show a preview of the selected poster.
+            this.movieImageView.setImage(image);
         }
-        return aInstance;
     }
 
     /**
-     * Gets the observable list of movies.
-     *
-     * @return the list of movies
+     * Adds a new movie and its details to the movie collection.
      */
-    public ObservableList<Movie> getMovies() {
-        return this.aMovies;
-    }
+    @FXML
+    private void handleAddMovie() {
 
-    /**
-     * Adds a movie to the list.
-     *
-     * @param pMovie the movie to add
-     * @throws IllegalArgumentException if the movie is null or
-     * a movie with the same ID already exists
-     */
-    public void addMovie(Movie pMovie) {
-        if (pMovie == null) {
-            throw new IllegalArgumentException(
-                    "Movie cannot be null.");
+        String title = titleField.getText().trim();
+        String genre = genreField.getText().trim();
+        String language = languageField.getText().trim();
+        String description = descriptionArea.getText().trim();
+
+        // Make sure the manager has completed every required field.
+        if (movieIdField.getText().isBlank()
+                || title.isEmpty()
+                || genre.isEmpty()
+                || language.isEmpty()
+                || lengthField.getText().isBlank()
+                || description.isEmpty()
+                || selectedImageFile == null) {
+
+            // In case a field is left out.
+            showError(
+                    "Please complete all fields and choose a movie poster."
+            );
+            return;
         }
 
-        if (getMovieById(pMovie.getMovieId()) != null) {
-            throw new IllegalArgumentException(
-                    "A movie with ID " + pMovie.getMovieId()
-                            + " already exists.");
+        try {
+            int movieId = Integer.parseInt(
+                    movieIdField.getText().trim()
+            );
+
+            int length = Integer.parseInt(
+                    lengthField.getText().trim()
+            );
+
+            // Create the movie using the information entered in the form.
+            Movie movie = new Movie(
+                    movieId,
+                    title,
+                    genre,
+                    language,
+                    length,
+                    description,
+                    selectedImageFile.getAbsolutePath()
+            );
+
+            // Add the new movie to the shared movie collection.
+            MovieList.getMovieList().addMovie(movie);
+
+            showInformation("Movie added successfully.");
+
+            // Clear the form so another movie can be entered.
+            clearFields();
+
+        } catch (NumberFormatException e) {
+            showError(
+                    "Movie ID and length must be valid numbers."
+            );
+        } catch (IllegalArgumentException e) {
+            showError(e.getMessage());
         }
-
-        this.aMovies.add(pMovie);
     }
 
     /**
-     * Removes a movie from the list.
-     *
-     * @param pMovie the movie to remove
-     * @throws IllegalArgumentException if the movie is null
+     * Returns to the manager dashboard.
      */
-    public void removeMovie(Movie pMovie) {
-        if (pMovie == null) {
-            throw new IllegalArgumentException(
-                    "Movie cannot be null.");
+    @FXML
+    private void handleBack() {
+
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(
+                    GrandViewApplication.class.getResource(
+                            "managerboard.fxml"
+                    )
+            );
+
+            Parent view = fxmlLoader.load();
+
+            Stage nextStage = (Stage) backButton.getScene().getWindow();
+
+            nextStage.setScene(new Scene(view));
+            nextStage.setTitle(
+                    "GrandView Theatre - Manager Dashboard"
+            );
+            nextStage.show();
+
+        } catch (IOException | NullPointerException e) {
+            showError(
+                    "Unable to return to the manager dashboard."
+            );
         }
-
-        this.aMovies.remove(pMovie);
     }
 
     /**
-     * Finds a movie by its ID.
+     * Clears all fields in the form.
+     */
+    private void clearFields() {
+
+        // Reset the text fields and description.
+        movieIdField.clear();
+        titleField.clear();
+        genreField.clear();
+        languageField.clear();
+        lengthField.clear();
+        descriptionArea.clear();
+
+        // Remove the poster preview and selected file.
+        movieImageView.setImage(null);
+        selectedImageFile = null;
+    }
+
+    /**
+     * Displays an error message.
      *
-     * @param pMovieId the ID to look for
-     * @return the movie with that ID, or null if not found
+     * @param pMessage the error message
      */
-    public Movie getMovieById(int pMovieId) {
-        for (Movie movie : this.aMovies) {
-            if (movie.getMovieId() == pMovieId) {
-                return movie;
-            }
-        }
+    private void showError(String pMessage) {
 
-        return null;
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setHeaderText("Unable to add movie.");
+        alert.setContentText(pMessage);
+        alert.showAndWait();
     }
 
     /**
-     * Gets the number of movies in the list.
+     * Displays a message when a movie is added successfully.
      *
-     * @return the number of movies
+     * @param pMessage the information message
      */
-    public int size() {
-        return this.aMovies.size();
-    }
+    private void showInformation(String pMessage) {
 
-    /**
-     * Clears all movies.
-     */
-    public void clear() {
-        this.aMovies.clear();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setHeaderText("Movie Added Successfully");
+        alert.setContentText(pMessage);
+        alert.showAndWait();
     }
 }

@@ -1,4 +1,5 @@
 package org.champlain.prog2.grandviewmovietheater.Model;
+
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 
@@ -64,6 +65,26 @@ public class TicketType {
     }
 
     /**
+     * Gets the price for the selected ticket category.
+     *
+     * @param pCategory the selected ticket category
+     * @return the corresponding ticket price
+     * @throws IllegalArgumentException if the category is null
+     */
+    public double getTicketPrice(TicketCategory pCategory) {
+        if (pCategory == null) {
+            throw new IllegalArgumentException(
+                    "The ticket category cannot be null.");
+        }
+
+        if (pCategory == TicketCategory.ADULT) {
+            return this.aAdultTicket;
+        }
+
+        return this.aChildTicket;
+    }
+
+    /**
      * Gets the adult ticket price.
      *
      * @return the adult ticket price
@@ -81,4 +102,3 @@ public class TicketType {
         return this.aChildTicket;
     }
 }
-

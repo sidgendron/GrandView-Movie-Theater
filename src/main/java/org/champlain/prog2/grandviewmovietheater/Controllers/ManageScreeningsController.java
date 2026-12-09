@@ -7,7 +7,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -15,7 +14,6 @@ import javafx.stage.Stage;
 
 import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
 import org.champlain.prog2.grandviewmovietheater.Model.Movie;
-import org.champlain.prog2.grandviewmovietheater.Model.MovieList;
 import org.champlain.prog2.grandviewmovietheater.Model.Screening;
 import org.champlain.prog2.grandviewmovietheater.Model.ScreeningDate;
 import org.champlain.prog2.grandviewmovietheater.Model.ScreeningDateList;
@@ -28,27 +26,22 @@ import java.util.List;
 /**
  * Controls the Manage Screenings view.
  *
+ * <p>Displays the scheduled dates and showtimes for the movie
+ * selected by the manager on the previous page. The manager
+ * can also modify or delete existing screenings.</p>
+ *
  * @author Keren
  */
 public class ManageScreeningsController {
 
     @FXML
-    private ComboBox<Movie> movieComboBox;
+    private Label movieNameLabel;
 
     @FXML
     private ListView<ScreeningDate> dateListView;
 
     @FXML
     private ListView<Screening> timeListView;
-
-    @FXML
-    private Label movieDetailsLabel;
-
-    @FXML
-    private Label dateDetailsLabel;
-
-    @FXML
-    private Label timeDetailsLabel;
 
     @FXML
     private Label roomDetailsLabel;
@@ -65,49 +58,36 @@ public class ManageScreeningsController {
     @FXML
     private Button addScreeningButton;
 
+    private Movie aSelectedMovie;
     private ScreeningDate aSelectedDate;
     private Screening aSelectedScreening;
 
     /**
-     * Initializes the view and loads the available movies.
+     * Initializes the view and its selection listeners.
      */
     @FXML
     public void initialize() {
 
-        this.movieComboBox.setItems(
-                MovieList.getMovieList().getMovies()
-        );
-
-        this.movieComboBox.setCellFactory(listView ->
-                new ListCell<Movie>() {
+        // Display dates in a readable format.
+        this.dateListView.setCellFactory(listView ->
+                new ListCell<ScreeningDate>() {
                     @Override
-                    protected void updateItem(Movie pMovie, boolean pEmpty) {
-                        super.updateItem(pMovie, pEmpty);
+                    protected void updateItem(
+                            ScreeningDate pDate,
+                            boolean pEmpty) {
 
-                        if (pEmpty || pMovie == null) {
+                        super.updateItem(pDate, pEmpty);
+
+                        if (pEmpty || pDate == null) {
                             setText(null);
                         } else {
-                            setText(pMovie.getTitle());
+                            setText(String.valueOf(pDate.getScreeningDate()));
                         }
                     }
                 }
         );
 
-        this.movieComboBox.setButtonCell(
-                new ListCell<Movie>() {
-                    @Override
-                    protected void updateItem(Movie pMovie, boolean pEmpty) {
-                        super.updateItem(pMovie, pEmpty);
-
-                        if (pEmpty || pMovie == null) {
-                            setText(null);
-                        } else {
-                            setText(pMovie.getTitle());
-                        }
-                    }
-                }
-        );
-
+        // Display showtimes when the manager selects a date.
         this.dateListView.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observable, oldDate, newDate) -> {
@@ -115,6 +95,7 @@ public class ManageScreeningsController {
                     displayShowtimes();
                 });
 
+        // Display screening details when the manager selects a showtime.
         this.timeListView.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observable, oldScreening, newScreening) -> {
@@ -126,12 +107,32 @@ public class ManageScreeningsController {
     }
 
     /**
-     * Loads the scheduled dates for the selected movie.
+     * Receives the movie selected on the previous page.
+     *
+     * @param pMovie the movie selected by the manager
      */
-    @FXML
-    private void handleMovieSelection() {
+    public void setMovie(Movie pMovie) {
 
-        Movie selectedMovie = this.movieComboBox.getValue();
+        this.aSelectedMovie = pMovie;
+
+        if (pMovie == null) {
+            this.movieNameLabel.setText("Movie Name");
+            this.dateListView.getItems().clear();
+            this.timeListView.getItems().clear();
+            clearDetails();
+            return;
+        }
+
+        // Display the selected movie's title.
+        this.movieNameLabel.setText(pMovie.getTitle());
+
+        loadScreeningDates();
+    }
+
+    /**
+     * Loads all dates that contain screenings for the selected movie.
+     */
+    private void loadScreeningDates() {
 
         this.dateListView.getItems().clear();
         this.timeListView.getItems().clear();
@@ -141,19 +142,20 @@ public class ManageScreeningsController {
 
         clearDetails();
 
-        if (selectedMovie == null) {
+        if (this.aSelectedMovie == null) {
             return;
         }
 
         List<ScreeningDate> matchingDates = new ArrayList<>();
 
+        // Find every date that has a screening for this movie.
         for (ScreeningDate screeningDate
                 : ScreeningDateList.getScreeningDates()) {
 
             for (Screening screening : screeningDate.getScreenings()) {
 
                 if (screening.getMovie().getMovieId()
-                        == selectedMovie.getMovieId()) {
+                        == this.aSelectedMovie.getMovieId()) {
 
                     matchingDates.add(screeningDate);
                     break;
@@ -176,18 +178,17 @@ public class ManageScreeningsController {
 
         clearDetails();
 
-        Movie selectedMovie = this.movieComboBox.getValue();
-
-        if (this.aSelectedDate == null || selectedMovie == null) {
+        if (this.aSelectedDate == null || this.aSelectedMovie == null) {
             return;
         }
 
         List<Screening> matchingScreenings = new ArrayList<>();
 
+        // Find the selected movie's showtimes on this date.
         for (Screening screening : this.aSelectedDate.getScreenings()) {
 
             if (screening.getMovie().getMovieId()
-                    == selectedMovie.getMovieId()) {
+                    == this.aSelectedMovie.getMovieId()) {
 
                 matchingScreenings.add(screening);
             }
@@ -197,6 +198,7 @@ public class ManageScreeningsController {
                 FXCollections.observableArrayList(matchingScreenings)
         );
 
+        // Show the time and room number in the list.
         this.timeListView.setCellFactory(listView ->
                 new ListCell<Screening>() {
                     @Override
@@ -232,20 +234,7 @@ public class ManageScreeningsController {
             return;
         }
 
-        this.movieDetailsLabel.setText(
-                "Movie: " + this.aSelectedScreening.getMovie().getTitle()
-        );
-
-        this.dateDetailsLabel.setText(
-                "Date: " + this.aSelectedScreening.getScreeningDate()
-                        .getScreeningDate()
-        );
-
-        this.timeDetailsLabel.setText(
-                "Time: " + this.aSelectedScreening.getStartDateTime()
-                        .format(DateTimeFormatter.ofPattern("h:mm a"))
-        );
-
+        // Display the selected screening room.
         this.roomDetailsLabel.setText(
                 "Screening Room: "
                         + this.aSelectedScreening.getScreeningRoom()
@@ -261,9 +250,6 @@ public class ManageScreeningsController {
      */
     private void clearDetails() {
 
-        this.movieDetailsLabel.setText("Movie:");
-        this.dateDetailsLabel.setText("Date:");
-        this.timeDetailsLabel.setText("Time:");
         this.roomDetailsLabel.setText("Screening Room:");
 
         this.modifyScreeningButton.setDisable(true);
@@ -297,6 +283,7 @@ public class ManageScreeningsController {
             return;
         }
 
+        // Ask the manager to confirm before deleting the screening.
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
         confirmation.setTitle("Delete Screening");
         confirmation.setHeaderText("Delete this screening?");
@@ -311,13 +298,15 @@ public class ManageScreeningsController {
 
         this.aSelectedDate.removeScreening(this.aSelectedScreening);
 
+        // Remove the date if it no longer contains any screenings.
         if (this.aSelectedDate.getScreenings().isEmpty()) {
             ScreeningDateList.removeScreeningDate(this.aSelectedDate);
         }
 
         showInformation("Screening deleted successfully.");
 
-        handleMovieSelection();
+        // Refresh the dates and showtimes after deletion.
+        loadScreeningDates();
     }
 
     /**
@@ -338,7 +327,7 @@ public class ManageScreeningsController {
         try {
             FXMLLoader loader = new FXMLLoader(
                     GrandViewApplication.class.getResource(
-                            "schedulescreening.fxml"
+                            "scheduleshowtime.fxml"
                     )
             );
 
@@ -347,6 +336,7 @@ public class ManageScreeningsController {
             ScheduleScreeningController controller =
                     loader.getController();
 
+            // Pass the selected screening when the manager is editing.
             if (pEditMode) {
                 controller.setScreening(this.aSelectedScreening);
             }
@@ -354,6 +344,7 @@ public class ManageScreeningsController {
             Stage stage = (Stage) addScreeningButton
                     .getScene().getWindow();
 
+            // Display the scheduling page in the current window.
             stage.setScene(new Scene(view));
             stage.setTitle("GrandView Theatre - Schedule Screening");
             stage.show();
@@ -382,6 +373,7 @@ public class ManageScreeningsController {
 
             Stage stage = (Stage) backButton.getScene().getWindow();
 
+            // Return to the manager dashboard in the same window.
             stage.setScene(new Scene(view));
             stage.setTitle("GrandView Theatre - Manager Dashboard");
             stage.show();
@@ -419,4 +411,3 @@ public class ManageScreeningsController {
         alert.showAndWait();
     }
 }
-

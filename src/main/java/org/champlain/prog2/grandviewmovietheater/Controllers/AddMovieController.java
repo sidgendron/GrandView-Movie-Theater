@@ -22,6 +22,8 @@ import java.io.IOException;
 
 /**
  * Controls the Add Movie view.
+ * This controller allows the manager to enter movie details,
+ * choose a poster, and add a new movie to the collection.
  *
  * @author Keren
  */
@@ -68,6 +70,7 @@ public class AddMovieController {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choose Movie Poster");
 
+        // Only allow common image formats for movie posters.
         fileChooser.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter(
                         "Image Files", "*.png", "*.jpg", "*.jpeg"
@@ -76,6 +79,7 @@ public class AddMovieController {
 
         Stage stage = (Stage) chooseImageButton.getScene().getWindow();
 
+        // Remember the selected image so it can be saved with the movie.
         this.selectedImageFile = fileChooser.showOpenDialog(stage);
 
         if (this.selectedImageFile != null) {
@@ -83,12 +87,13 @@ public class AddMovieController {
                     this.selectedImageFile.toURI().toString()
             );
 
+            // Show a preview of the selected poster.
             this.movieImageView.setImage(image);
         }
     }
 
     /**
-     * Adds a new movie to the movie collection.
+     * Adds a new movie and its details to the movie collection.
      */
     @FXML
     private void handleAddMovie() {
@@ -98,6 +103,7 @@ public class AddMovieController {
         String language = languageField.getText().trim();
         String description = descriptionArea.getText().trim();
 
+        // Make sure the manager has completed every required field.
         if (movieIdField.getText().isBlank()
                 || title.isEmpty()
                 || genre.isEmpty()
@@ -106,6 +112,7 @@ public class AddMovieController {
                 || description.isEmpty()
                 || selectedImageFile == null) {
 
+            // In case a field is left out.
             showError(
                     "Please complete all fields and choose a movie poster."
             );
@@ -121,6 +128,7 @@ public class AddMovieController {
                     lengthField.getText().trim()
             );
 
+            // Create the movie using the information entered in the form.
             Movie movie = new Movie(
                     movieId,
                     title,
@@ -131,10 +139,12 @@ public class AddMovieController {
                     selectedImageFile.getAbsolutePath()
             );
 
+            // Add the new movie to the shared movie collection.
             MovieList.getMovieList().addMovie(movie);
 
             showInformation("Movie added successfully.");
 
+            // Clear the form so another movie can be entered.
             clearFields();
 
         } catch (NumberFormatException e) {
@@ -181,6 +191,7 @@ public class AddMovieController {
      */
     private void clearFields() {
 
+        // Reset the text fields and description.
         movieIdField.clear();
         titleField.clear();
         genreField.clear();
@@ -188,6 +199,7 @@ public class AddMovieController {
         lengthField.clear();
         descriptionArea.clear();
 
+        // Remove the poster preview and selected file.
         movieImageView.setImage(null);
         selectedImageFile = null;
     }
@@ -206,7 +218,7 @@ public class AddMovieController {
     }
 
     /**
-     * Displays the movie added succesfully message
+     * Displays a message when a movie is added successfully.
      *
      * @param pMessage the information message
      */

@@ -84,12 +84,17 @@ public class ScreeningDate {
      *
      * @param pScreening Screening object for the screening to add.
      * @throws IllegalArgumentException If the screening is null.
+     * @throws IllegalArgumentException If the screening doesn't belong to this date.
      * @throws IllegalArgumentException If the screening already exists.
      * @throws IllegalArgumentException If the screening is at the same time as another screening (overlap).
      */
     public void addScreening(Screening pScreening) {
         if (pScreening == null) {
             throw new IllegalArgumentException("The screening cannot be null.");
+        }
+
+        if (!this.aScreeningDate.equals(pScreening.getScreeningDate().getScreeningDate())) {
+            throw new IllegalArgumentException("You cannot add a screening that doesn't belong to this date.");
         }
 
         if (this.aScreenings.contains(pScreening)) {
@@ -115,10 +120,15 @@ public class ScreeningDate {
      * @param pScreening Screening object for the screening being updated.
      * @param pMovieLength int value for the updated movie length.
      * @throws IllegalArgumentException If the screening is null.
+     * @throws IllegalArgumentException If the screening doesn't belong to this date.
      */
     public void validateScreeningLength(Screening pScreening, int pMovieLength) {
         if (pScreening == null) {
             throw new IllegalArgumentException("The screening cannot be null.");
+        }
+
+        if (!this.aScreenings.contains(pScreening)) {
+            throw new IllegalArgumentException("This screening doesn't belong to this date.");
         }
 
         LocalDateTime updatedEndDateTime = pScreening.getEndDateTime(pMovieLength);

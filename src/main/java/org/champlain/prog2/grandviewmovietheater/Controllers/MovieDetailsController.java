@@ -287,7 +287,7 @@ public class MovieDetailsController {
             return;
         }
 
-        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("purchase-tickets.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("purchase-tickets-view.fxml"));
         Parent view = fxmlLoader.load();
         PurchaseTicketsController controller = fxmlLoader.getController();
         controller.setPurchaseTickets(this.aMovie, this.aSelectedTime, this.aUser);

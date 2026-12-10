@@ -22,8 +22,9 @@ import java.io.IOException;
 
 /**
  * Controls the Add Movie view.
- * This controller allows the manager to enter movie details,
- * choose a poster, and add a new movie to the collection.
+ *
+ * <p>This controller allows the manager to enter movie details,
+ * choose a poster, and add a new movie to the collection.</p>
  *
  * @author Keren
  */
@@ -62,7 +63,10 @@ public class AddMovieController {
     private File selectedImageFile;
 
     /**
-     * Opens a file chooser to select a movie poster.
+     * Opens a file chooser to allow the manager to select
+     * an image to use as the movie poster.
+     *
+     * <p>The selected image is stored and displayed as a preview.</p>
      */
     @FXML
     private void handleChooseImage() {
@@ -93,7 +97,12 @@ public class AddMovieController {
     }
 
     /**
-     * Adds a new movie and its details to the movie collection.
+     * Adds a new movie and its details to the shared movie collection.
+     *
+     * <p>Checks that all required fields are completed, converts the
+     * movie ID and length into integers, and creates a Movie object.
+     * After successfully adding the movie, a confirmation message
+     * is displayed and the manager is returned to the dashboard.</p>
      */
     @FXML
     private void handleAddMovie() {
@@ -142,15 +151,10 @@ public class AddMovieController {
             // Add the new movie to the shared movie collection.
             MovieList.getMovieList().addMovie(movie);
 
+            // Show the success message.
             showInformation("Movie added successfully.");
 
-            // Add the new movie to the shared movie collection.
-            MovieList.getMovieList().addMovie(movie);
-
-           // Show the success message.
-            showInformation("Movie added successfully.");
-
-           // Return to the manager dashboard after clicking OK.
+            // Return to the manager dashboard after clicking OK.
             handleBack();
 
         } catch (NumberFormatException e) {
@@ -163,7 +167,11 @@ public class AddMovieController {
     }
 
     /**
-     * Returns to the manager dashboard.
+     * Opens the manager dashboard and replaces the current Add Movie view.
+     *
+     * <p>The current stage is reused to display the manager dashboard.</p>
+     *
+     * @throws IOException if the manager dashboard FXML cannot be loaded
      */
     @FXML
     private void handleBack() {
@@ -193,7 +201,10 @@ public class AddMovieController {
     }
 
     /**
-     * Clears all fields in the form.
+     * Clears all fields in the Add Movie form.
+     *
+     * <p>Also removes the selected poster preview and resets
+     * the selected image file.</p>
      */
     private void clearFields() {
 
@@ -211,9 +222,9 @@ public class AddMovieController {
     }
 
     /**
-     * Displays an error message.
+     * Displays an error alert with the specified message.
      *
-     * @param pMessage the error message
+     * @param pMessage the error message to display
      */
     private void showError(String pMessage) {
 
@@ -224,9 +235,9 @@ public class AddMovieController {
     }
 
     /**
-     * Displays a message when a movie is added successfully.
+     * Displays an information alert when a movie is added successfully.
      *
-     * @param pMessage the information message
+     * @param pMessage the information message to display
      */
     private void showInformation(String pMessage) {
 

@@ -63,7 +63,11 @@ public class ManageScreeningsController {
     private Screening aSelectedScreening;
 
     /**
-     * Initializes the view and its selection listeners.
+     * Initializes the Manage Screenings view.
+     *
+     * <p>Configures the date and screening lists and adds selection
+     * listeners to display showtimes and screening details when
+     * the manager selects an item.</p>
      */
     @FXML
     public void initialize() {
@@ -109,6 +113,9 @@ public class ManageScreeningsController {
     /**
      * Receives the movie selected on the previous page.
      *
+     * <p>Stores the selected movie, displays its title, and loads
+     * the dates on which it has scheduled screenings.</p>
+     *
      * @param pMovie the movie selected by the manager
      */
     public void setMovie(Movie pMovie) {
@@ -131,6 +138,10 @@ public class ManageScreeningsController {
 
     /**
      * Loads all dates that contain screenings for the selected movie.
+     *
+     * <p>Searches the shared screening date collection and displays
+     * only the dates that contain at least one screening of the
+     * currently selected movie.</p>
      */
     private void loadScreeningDates() {
 
@@ -170,6 +181,9 @@ public class ManageScreeningsController {
 
     /**
      * Displays the showtimes for the selected movie and date.
+     *
+     * <p>Filters the screenings for the selected date and displays
+     * only those belonging to the currently selected movie.</p>
      */
     private void displayShowtimes() {
 
@@ -226,6 +240,9 @@ public class ManageScreeningsController {
 
     /**
      * Displays the details of the selected screening.
+     *
+     * <p>Updates the room information and enables the modify
+     * and delete buttons when a screening is selected.</p>
      */
     private void displayScreeningDetails() {
 
@@ -247,6 +264,9 @@ public class ManageScreeningsController {
 
     /**
      * Clears the screening details and disables the action buttons.
+     *
+     * <p>Resets the room information and prevents the manager from
+     * modifying or deleting a screening until one is selected.</p>
      */
     private void clearDetails() {
 
@@ -258,6 +278,9 @@ public class ManageScreeningsController {
 
     /**
      * Opens the Schedule Screening view to edit the selected screening.
+     *
+     * <p>Checks that a screening has been selected before opening
+     * the scheduling form in edit mode.</p>
      */
     @FXML
     private void handleModifyScreening() {
@@ -271,7 +294,10 @@ public class ManageScreeningsController {
     }
 
     /**
-     * Deletes the selected screening.
+     * Deletes the selected screening after manager confirmation.
+     *
+     * <p>Removes the screening from its date, removes the date itself
+     * if it no longer contains any screenings, and refreshes the lists.</p>
      */
     @FXML
     private void handleDeleteScreening() {
@@ -312,17 +338,24 @@ public class ManageScreeningsController {
 
     /**
      * Opens the Schedule Screening view to add a new screening.
+     *
+     * <p>Opens the scheduling form in add mode without pre-filling
+     * an existing screening.</p>
      */
     @FXML
     private void handleAddScreening() {
         openScheduleScreeningView(false);
     }
 
-
     /**
      * Opens the Schedule Screening view.
      *
-     * @param pEditMode true when editing an existing screening
+     * <p>Loads the scheduling form and passes the selected screening
+     * to its controller when editing an existing screening. The form
+     * is opened in the current application window.</p>
+     *
+     * @param pEditMode true when editing an existing screening;
+     *                  false when adding a new screening
      */
     private void openScheduleScreeningView(boolean pEditMode) {
 
@@ -385,6 +418,11 @@ public class ManageScreeningsController {
 
     /**
      * Returns to the Manager Dashboard.
+     *
+     * <p>Loads the Manager Dashboard view and displays it in
+     * the current application window.</p>
+     *
+     * @throws IOException if the Manager Dashboard FXML file cannot be loaded
      */
     @FXML
     private void handleBack() {
@@ -415,7 +453,7 @@ public class ManageScreeningsController {
     /**
      * Displays an error message.
      *
-     * @param pMessage the message to display
+     * @param pMessage the error message to display
      */
     private void showError(String pMessage) {
 
@@ -428,7 +466,7 @@ public class ManageScreeningsController {
     /**
      * Displays an information message.
      *
-     * @param pMessage the message to display
+     * @param pMessage the information message to display
      */
     private void showInformation(String pMessage) {
 

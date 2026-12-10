@@ -43,16 +43,19 @@ public class ManagerDashboardController {
     private User aManager;
 
     /**
-     * Receives the authenticated manager from the login controller.
+     * Receives and stores the authenticated manager from the login controller.
      *
-     * @param pUser the authenticated manager
+     * @param pUser the authenticated manager who logged in
      */
     public void setManager(User pUser) {
         this.aManager = pUser;
     }
 
     /**
-     * Initializes the dashboard and loads the available movies.
+     * Initializes the manager dashboard.
+     *
+     * <p>Loads the available movies into the ComboBox and configures
+     * the cells to display movie titles instead of object references.</p>
      */
     @FXML
     public void initialize() {
@@ -96,6 +99,11 @@ public class ManagerDashboardController {
 
     /**
      * Opens the movie management page.
+     *
+     * <p>Loads the Home view, retrieves its controller, and passes
+     * the currently logged-in manager to the HomeController.</p>
+     *
+     * @throws IOException if the Home FXML file cannot be loaded
      */
     @FXML
     private void handleManageMovies() {
@@ -131,6 +139,11 @@ public class ManagerDashboardController {
 
     /**
      * Opens the screening management page for the selected movie.
+     *
+     * <p>Checks that a movie has been selected, loads the Manage
+     * Screenings view, and passes the selected movie to its controller.</p>
+     *
+     * @throws IOException if the Manage Screenings FXML file cannot be loaded
      */
     @FXML
     private void handleManageScreenings() {
@@ -174,6 +187,8 @@ public class ManagerDashboardController {
 
     /**
      * Logs out the manager and returns to the login page.
+     *
+     * <p>Replaces the current dashboard scene with the login view.</p>
      */
     @FXML
     private void handleLogout() {
@@ -186,10 +201,13 @@ public class ManagerDashboardController {
     }
 
     /**
-     * Loads another FXML page in the current window.
+     * Loads another FXML page in the current application window.
      *
-     * @param pFileName the name of the FXML file
-     * @param pTitle the title of the window
+     * <p>Replaces the current scene with the requested view and updates
+     * the window title.</p>
+     *
+     * @param pFileName the name of the FXML file to load
+     * @param pTitle the title to display in the application window
      */
     private void openView(String pFileName, String pTitle) {
 
@@ -220,9 +238,9 @@ public class ManagerDashboardController {
     }
 
     /**
-     * Displays an error message.
+     * Displays an error alert on the manager dashboard.
      *
-     * @param pMessage the message to display
+     * @param pMessage the error message to display
      */
     private void showError(String pMessage) {
 

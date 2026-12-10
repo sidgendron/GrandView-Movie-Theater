@@ -278,13 +278,19 @@ public class ScheduleScreeningController {
         // Generate available times every 30 minutes.
         List<LocalTime> availableTimes = new ArrayList<>();
 
-        LocalTime currentTime = startTime;
+        int startMinutes = startTime.getHour() * 60
+                + startTime.getMinute();
 
-        while (!currentTime.isAfter(endTime)) {
+        int endMinutes = endTime.getHour() * 60
+                + endTime.getMinute();
 
-            availableTimes.add(currentTime);
+        for (int minutes = startMinutes;
+             minutes <= endMinutes;
+             minutes += 30) {
 
-            currentTime = currentTime.plusMinutes(30);
+            availableTimes.add(
+                    LocalTime.of(minutes / 60, minutes % 60)
+            );
         }
 
         // Display the generated times in the ComboBox.

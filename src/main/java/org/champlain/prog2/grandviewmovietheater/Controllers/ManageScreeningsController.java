@@ -212,7 +212,7 @@ public class ManageScreeningsController {
                 FXCollections.observableArrayList(matchingScreenings)
         );
 
-        // Show the time and room number in the list.
+        // Display only the showtime in the list.
         this.timeListView.setCellFactory(listView ->
                 new ListCell<Screening>() {
                     @Override
@@ -228,9 +228,6 @@ public class ManageScreeningsController {
                             setText(
                                     pScreening.getStartDateTime()
                                             .format(DateTimeFormatter.ofPattern("h:mm a"))
-                                            + " - Room "
-                                            + pScreening.getScreeningRoom()
-                                            .getRoomNumber()
                             );
                         }
                     }
@@ -290,7 +287,11 @@ public class ManageScreeningsController {
             return;
         }
 
-        openScheduleScreeningView(true);
+        openScheduleScreeningView(
+                true,
+                false,
+                this.modifyScreeningButton
+        );
     }
 
     /**
@@ -344,75 +345,59 @@ public class ManageScreeningsController {
      */
     @FXML
     private void handleAddScreening() {
-        openScheduleScreeningView(false);
+
+        openScheduleScreeningView(
+                false,
+                true,
+                this.addScreeningButton
+        );
     }
 
     /**
      * Opens the Schedule Screening view.
      *
-     * <p>Loads the scheduling form and passes the selected screening
-     * to its controller when editing an existing screening. The form
-     * is opened in the current application window.</p>
+     * <p>In edit mode, passes the selected screening to the
+     * scheduling controller. In add mode, opens the form without
+     * passing existing screening information.</p>
      *
-     * @param pEditMode true when editing an existing screening;
-     *                  false when adding a new screening
+     * @param pEditMode true when editing an existing screening
+     * @param pAddMode true when adding a new screening
+     * @param pSourceButton the button that opened the view
      */
-    private void openScheduleScreeningView(boolean pEditMode) {
+    private void openScheduleScreeningView(
+            boolean pEditMode,
+            boolean pAddMode,
+            Button pSourceButton) {
 
         try {
-            System.out.println("1. Add/Edit button clicked.");
 
-            // Locate the Schedule Screening FXML.
-            java.net.URL fxmlLocation =
+            FXMLLoader loader = new FXMLLoader(
                     GrandViewApplication.class.getResource(
                             "scheduleshowtime.fxml"
-                    );
-
-            System.out.println("2. FXML location: " + fxmlLocation);
-
-            if (fxmlLocation == null) {
-                throw new IOException(
-                        "Cannot find scheduleshowtime.fxml. Check its location and filename."
-                );
-            }
-
-            // Load the FXML.
-            FXMLLoader loader = new FXMLLoader(fxmlLocation);
+                    )
+            );
 
             Parent view = loader.load();
 
-            System.out.println("3. Schedule Screening FXML loaded successfully.");
-
-            // Get the Schedule Screening controller.
             ScheduleScreeningController controller = loader.getController();
 
-            // Only pre-fill the form when editing.
             if (pEditMode) {
-                controller.setScreening(aSelectedScreening);
+                controller.setScreening(this.aSelectedScreening);
+            } else if (!pAddMode) {
+                return;
             }
 
-            System.out.println("4. Controller initialized successfully.");
+            Stage stage = (Stage) pSourceButton.getScene().getWindow();
 
-            // Get the current application window.
-            Stage stage = (Stage) addScreeningButton.getScene().getWindow();
-
-            // Display the Schedule Screening page.
             stage.setScene(new Scene(view));
             stage.setTitle("GrandView Theatre - Schedule Screening");
             stage.show();
 
-            System.out.println("5. Schedule Screening page displayed.");
+        }  catch (Exception e) {
+        e.printStackTrace();
+        showError("Unable to open Schedule Screening: "
+                + e.getClass().getSimpleName() + ": " + e.getMessage());
 
-        } catch (Exception e) {
-
-            System.out.println("ERROR WHILE OPENING SCHEDULE SCREENING:");
-
-            e.printStackTrace();
-
-            showError(
-                    "Unable to open Schedule Screening: "
-                            + e.getMessage()
-            );
         }
     }
 

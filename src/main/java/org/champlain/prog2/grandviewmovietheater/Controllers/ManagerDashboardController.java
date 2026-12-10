@@ -111,9 +111,7 @@ public class ManagerDashboardController {
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    GrandViewApplication.class.getResource(
-                            "home-view.fxml"
-                    )
+                    GrandViewApplication.class.getResource("home-view.fxml")
             );
 
             Parent view = loader.load();
@@ -123,12 +121,11 @@ public class ManagerDashboardController {
             // Pass the manager to HomeController.
             controller.setHome(this.aManager);
 
-            Stage stage = (Stage) manageMoviesButton
-                    .getScene().getWindow();
-
-            // Set the Home view dimensions to 650 x 529.
+            Stage stage = new Stage();
             stage.setScene(new Scene(view, 650, 529));
             stage.setTitle("GrandView Theatre - Manage Movies");
+
+            // Keep the Manager Dashboard underneath Home.
             stage.show();
 
         } catch (IOException | NullPointerException e) {

@@ -1,9 +1,7 @@
+
 package org.champlain.prog2.grandviewmovietheater.Controllers;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -13,12 +11,10 @@ import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
 import org.champlain.prog2.grandviewmovietheater.Model.Movie;
 import org.champlain.prog2.grandviewmovietheater.Model.MovieList;
 
 import java.io.File;
-import java.io.IOException;
 
 /**
  * Controls the Add Movie view.
@@ -102,7 +98,7 @@ public class AddMovieController {
      * <p>Checks that all required fields are completed, converts the
      * movie ID and length into integers, and creates a Movie object.
      * After successfully adding the movie, a confirmation message
-     * is displayed and the manager is returned to the dashboard.</p>
+     * is displayed and the Add Movie window closes.</p>
      */
     @FXML
     private void handleAddMovie() {
@@ -121,7 +117,6 @@ public class AddMovieController {
                 || description.isEmpty()
                 || selectedImageFile == null) {
 
-            // In case a field is left out.
             showError(
                     "Please complete all fields and choose a movie poster."
             );
@@ -154,8 +149,10 @@ public class AddMovieController {
             // Show the success message.
             showInformation("Movie added successfully.");
 
-            // Return to the manager dashboard after clicking OK.
-            handleBack();
+            // Close only the Add Movie window.
+            // The Home page will become visible again.
+            Stage stage = (Stage) addMovieButton.getScene().getWindow();
+            stage.close();
 
         } catch (NumberFormatException e) {
             showError(
@@ -167,37 +164,14 @@ public class AddMovieController {
     }
 
     /**
-     * Opens the manager dashboard and replaces the current Add Movie view.
+     * Closes the Add Movie view and returns to the Home page.
      *
-     * <p>The current stage is reused to display the manager dashboard.</p>
-     *
-     * @throws IOException if the manager dashboard FXML cannot be loaded
+     * <p>The Home page remains open underneath this window.</p>
      */
     @FXML
     private void handleBack() {
-
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(
-                    GrandViewApplication.class.getResource(
-                            "managerboard.fxml"
-                    )
-            );
-
-            Parent view = fxmlLoader.load();
-
-            Stage nextStage = (Stage) backButton.getScene().getWindow();
-
-            nextStage.setScene(new Scene(view));
-            nextStage.setTitle(
-                    "GrandView Theatre - Manager Dashboard"
-            );
-            nextStage.show();
-
-        } catch (IOException | NullPointerException e) {
-            showError(
-                    "Unable to return to the manager dashboard."
-            );
-        }
+        Stage stage = (Stage) backButton.getScene().getWindow();
+        stage.close();
     }
 
     /**

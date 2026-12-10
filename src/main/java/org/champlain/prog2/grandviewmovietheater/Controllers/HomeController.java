@@ -146,7 +146,7 @@ public class HomeController {
      */
     @FXML
     protected void openMovieDetailsView(Movie pMovie) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("movie-details.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("movie-details-view.fxml"));
         Parent view = fxmlLoader.load();
         MovieDetailsController controller = fxmlLoader.getController();
         controller.setMovieDetails(pMovie, this.aUser);

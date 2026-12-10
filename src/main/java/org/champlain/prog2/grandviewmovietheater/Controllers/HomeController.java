@@ -150,7 +150,7 @@ public class HomeController {
         Parent view = fxmlLoader.load();
         MovieDetailsController controller = fxmlLoader.getController();
         controller.setMovieDetails(pMovie, this.aUser);
-        Scene nextScene = new Scene(view, 500, 500);
+        Scene nextScene = new Scene(view, 650, 678);
         Stage nextStage = new Stage();
         nextStage.setScene(nextScene);
         nextStage.setTitle("Movie Details: " + pMovie.getTitle());

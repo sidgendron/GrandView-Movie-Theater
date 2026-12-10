@@ -291,7 +291,7 @@ public class MovieDetailsController {
         Parent view = fxmlLoader.load();
         PurchaseTicketsController controller = fxmlLoader.getController();
         controller.setPurchaseTickets(this.aMovie, this.aSelectedTime, this.aUser);
-        Scene nextScene = new Scene(view, 500, 500);
+        Scene nextScene = new Scene(view, 650, 58);
         Stage nextStage = new Stage();
         nextStage.setScene(nextScene);
         nextStage.setTitle("Purchase Tickets: " + this.aMovie.getTitle());

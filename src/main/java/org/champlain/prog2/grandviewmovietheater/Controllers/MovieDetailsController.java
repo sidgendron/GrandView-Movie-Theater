@@ -16,6 +16,7 @@ import javafx.util.Duration;
 import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
 import org.champlain.prog2.grandviewmovietheater.Model.*;
 
+import java.io.File;
 import java.io.IOException;
 
 /**
@@ -148,7 +149,7 @@ public class MovieDetailsController {
         this.aUser = pUser;
         managerView(this.aUser);
 
-        Image movieCover = new Image(this.aMovie.getPosterPath());
+        Image movieCover = new Image(new File(this.aMovie.getPosterPath()).toURI().toString());
 
         this.aMovieTitleLabel.setText(this.aMovie.getTitle());
         this.aMovieImageView.setImage(movieCover);

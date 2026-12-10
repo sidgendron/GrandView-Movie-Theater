@@ -3,6 +3,8 @@ package org.champlain.prog2.grandviewmovietheater.Controllers;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.event.ActionEvent;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -78,8 +80,8 @@ public class LoginManagerController {
 
             } else if (user.getType() == UserType.MANAGER) {
 
-                // Managers are directed to their dashboard.
-                openManagerDashboard();
+                // Open the manager dashboard.
+                openManagerDashboard(user);
 
             } else if (user.getType() == UserType.CUSTOMER) {
 
@@ -91,8 +93,10 @@ public class LoginManagerController {
 
     /**
      * Opens the manager dashboard after a successful manager login.
+     *
+     * @param pUser the authenticated manager
      */
-    private void openManagerDashboard() {
+    private void openManagerDashboard(User pUser) {
 
         try {
 
@@ -103,6 +107,13 @@ public class LoginManagerController {
             );
 
             Parent view = fxmlLoader.load();
+
+            // Retrieve the manager dashboard controller.
+            ManagerDashboardController controller =
+                    fxmlLoader.getController();
+
+            // Pass the authenticated manager to the controller.
+            controller.setManager(pUser);
 
             Scene nextScene = new Scene(view);
 
@@ -153,7 +164,8 @@ public class LoginManagerController {
             // Give the home controller the logged-in customer's information.
             controller.setHome(pUser);
 
-            Scene nextScene = new Scene(view);
+            // Set the Home view dimensions to 650 x 529.
+            Scene nextScene = new Scene(view, 650, 529);
 
             Stage nextStage = (Stage) loginButton.getScene().getWindow();
 
@@ -180,15 +192,40 @@ public class LoginManagerController {
 
     /**
      * Handles the Create an Account button.
-     * Displays a message because customer registration is not available yet.
+     * Registration navigation will be added later.
      */
     @FXML
-    private void handleSignUp() {
+    private void handleSignUp(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    GrandViewApplication.class.getResource(
+                            "create-account-view.fxml"
+                    )
+            );
 
-        // Let the user know that registration is not ready yet.
-        messageLabel.setText(
-                "Customer registration is not available yet."
-        );
+            Parent view = loader.load();
+
+            Stage stage = (Stage) ((Node) event.getSource())
+                    .getScene().getWindow();
+
+            // Set the Create Account view dimensions to 650 x 628.
+            Scene nextScene = new Scene(view, 650, 628);
+
+            stage.setScene(nextScene);
+            stage.setTitle("GrandView Theatre - Create Account");
+            stage.show();
+
+        } catch (IOException | NullPointerException e) {
+            showError("Unable to open the Create Account page.");
+        }
+    }
+
+    private void showError(String pMessage) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("GrandView Theatre");
+        alert.setHeaderText("Navigation Error");
+        alert.setContentText(pMessage);
+        alert.showAndWait();
     }
 
     /**

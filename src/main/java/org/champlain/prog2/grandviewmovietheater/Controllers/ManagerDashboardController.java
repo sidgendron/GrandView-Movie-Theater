@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
 import org.champlain.prog2.grandviewmovietheater.Model.Movie;
 import org.champlain.prog2.grandviewmovietheater.Model.MovieList;
+import org.champlain.prog2.grandviewmovietheater.Model.User;
 
 import java.io.IOException;
 
@@ -37,6 +38,18 @@ public class ManagerDashboardController {
 
     @FXML
     private Button logoutButton;
+
+    // Stores the currently logged-in manager.
+    private User aManager;
+
+    /**
+     * Receives the authenticated manager from the login controller.
+     *
+     * @param pUser the authenticated manager
+     */
+    public void setManager(User pUser) {
+        this.aManager = pUser;
+    }
 
     /**
      * Initializes the dashboard and loads the available movies.
@@ -87,9 +100,33 @@ public class ManagerDashboardController {
     @FXML
     private void handleManageMovies() {
 
-        // Open the page where the manager can manage movies.
-        openView("home-view.fxml",
-                "GrandView Theatre - Manage Movies");
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    GrandViewApplication.class.getResource(
+                            "home-view.fxml"
+                    )
+            );
+
+            Parent view = loader.load();
+
+            HomeController controller = loader.getController();
+
+            // Pass the manager to HomeController.
+            controller.setHome(this.aManager);
+
+            Stage stage = (Stage) manageMoviesButton
+                    .getScene().getWindow();
+
+            // Set the Home view dimensions to 650 x 529.
+            stage.setScene(new Scene(view, 650, 529));
+            stage.setTitle("GrandView Theatre - Manage Movies");
+            stage.show();
+
+        } catch (IOException | NullPointerException e) {
+
+            showError("Unable to open the Manage Movies view.");
+        }
     }
 
     /**
@@ -142,8 +179,10 @@ public class ManagerDashboardController {
     private void handleLogout() {
 
         // Return to the login screen.
-        openView("loginmanager.fxml",
-                "GrandView Theatre - Login");
+        openView(
+                "loginmanager.fxml",
+                "GrandView Theatre - Login"
+        );
     }
 
     /**

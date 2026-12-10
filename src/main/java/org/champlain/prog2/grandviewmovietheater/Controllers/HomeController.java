@@ -185,7 +185,7 @@ public class HomeController {
     @FXML
     protected void onAddButtonClick(ActionEvent pEvent) throws IOException {
         if (isManager(aUser)) {
-            FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("managemovies.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("add-movie.fxml"));
             Parent view = fxmlLoader.load();
             Scene nextScene = new Scene(view, 500, 500);
             Stage nextStage = new Stage();

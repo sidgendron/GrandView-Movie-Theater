@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListCell;
 import javafx.stage.Stage;
@@ -21,18 +22,15 @@ import org.champlain.prog2.grandviewmovietheater.Model.ScreeningDateList;
 import org.champlain.prog2.grandviewmovietheater.Model.ScreeningRoom;
 
 import java.io.IOException;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Controls the Schedule Screening view.
- *
- * @author Keren
- */
 public class ScheduleScreeningController {
 
+    // FXML components
     @FXML
     private ComboBox<Movie> movieComboBox;
 
@@ -51,20 +49,27 @@ public class ScheduleScreeningController {
     @FXML
     private Button scheduleScreeningButton;
 
+    // Stores the screening currently being modified.
+    // It remains null when creating a new screening.
     private Screening aSelectedScreening;
 
+
     /**
-     * Initializes the view and loads the movies and screening rooms.
+     * Initializes the scheduling screen.
+     * Loads movies, creates the available rooms,
+     * and configures the date and time selectors.
      */
     @FXML
     public void initialize() {
 
-        this.movieComboBox.setItems(
+        // Load all available movies into the ComboBox.
+        movieComboBox.setItems(
                 MovieList.getMovieList().getMovies()
         );
 
-        this.movieComboBox.setCellFactory(listView ->
-                new ListCell<Movie>() {
+        // Display movie titles instead of object references.
+        movieComboBox.setCellFactory(listView ->
+                new ListCell<>() {
                     @Override
                     protected void updateItem(Movie pMovie, boolean pEmpty) {
                         super.updateItem(pMovie, pEmpty);
@@ -78,80 +83,65 @@ public class ScheduleScreeningController {
                 }
         );
 
-        this.movieComboBox.setButtonCell(
-                new ListCell<Movie>() {
-                    @Override
-                    protected void updateItem(Movie pMovie, boolean pEmpty) {
-                        super.updateItem(pMovie, pEmpty);
+        movieComboBox.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Movie pMovie, boolean pEmpty) {
+                super.updateItem(pMovie, pEmpty);
 
-                        if (pEmpty || pMovie == null) {
-                            setText(null);
-                        } else {
-                            setText(pMovie.getTitle());
-                        }
-                    }
+                if (pEmpty || pMovie == null) {
+                    setText(null);
+                } else {
+                    setText(pMovie.getTitle());
                 }
-        );
+            }
+        });
 
-        // Load the five screening rooms.
-        // The initial capacity is a temporary default.
+        // Create the five screening rooms.
+        // Each room initially has a capacity of 100.
         List<ScreeningRoom> rooms = new ArrayList<>();
 
         for (int roomNumber = 1; roomNumber <= 5; roomNumber++) {
             rooms.add(new ScreeningRoom(roomNumber, 100));
         }
 
-        this.roomComboBox.setItems(
+        roomComboBox.setItems(
                 FXCollections.observableArrayList(rooms)
         );
 
-        this.roomComboBox.setCellFactory(listView ->
-                new ListCell<ScreeningRoom>() {
+        // Display room information in the ComboBox.
+        roomComboBox.setCellFactory(listView ->
+                new ListCell<>() {
                     @Override
-                    protected void updateItem(
-                            ScreeningRoom pRoom,
-                            boolean pEmpty) {
-
+                    protected void updateItem(ScreeningRoom pRoom, boolean pEmpty) {
                         super.updateItem(pRoom, pEmpty);
 
                         if (pEmpty || pRoom == null) {
                             setText(null);
                         } else {
-                            setText("Room " + pRoom.getRoomNumber()
-                                    + " (" + pRoom.getCapacity()
-                                    + " seats)");
+                            setText(pRoom.toString());
                         }
                     }
                 }
         );
 
-        this.roomComboBox.setButtonCell(
-                new ListCell<ScreeningRoom>() {
-                    @Override
-                    protected void updateItem(
-                            ScreeningRoom pRoom,
-                            boolean pEmpty) {
+        roomComboBox.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(ScreeningRoom pRoom, boolean pEmpty) {
+                super.updateItem(pRoom, pEmpty);
 
-                        super.updateItem(pRoom, pEmpty);
-
-                        if (pEmpty || pRoom == null) {
-                            setText(null);
-                        } else {
-                            setText("Room " + pRoom.getRoomNumber()
-                                    + " (" + pRoom.getCapacity()
-                                    + " seats)");
-                        }
-                    }
+                if (pEmpty || pRoom == null) {
+                    setText(null);
+                } else {
+                    setText(pRoom.toString());
                 }
-        );
+            }
+        });
 
-        this.timeComboBox.setCellFactory(listView ->
-                new ListCell<LocalTime>() {
+        // Display times in a readable format.
+        timeComboBox.setCellFactory(listView ->
+                new ListCell<>() {
                     @Override
-                    protected void updateItem(
-                            LocalTime pTime,
-                            boolean pEmpty) {
-
+                    protected void updateItem(LocalTime pTime, boolean pEmpty) {
                         super.updateItem(pTime, pEmpty);
 
                         if (pEmpty || pTime == null) {
@@ -163,196 +153,209 @@ public class ScheduleScreeningController {
                 }
         );
 
-        this.timeComboBox.setButtonCell(
-                new ListCell<LocalTime>() {
-                    @Override
-                    protected void updateItem(
-                            LocalTime pTime,
-                            boolean pEmpty) {
+        timeComboBox.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(LocalTime pTime, boolean pEmpty) {
+                super.updateItem(pTime, pEmpty);
 
-                        super.updateItem(pTime, pEmpty);
-
-                        if (pEmpty || pTime == null) {
-                            setText(null);
-                        } else {
-                            setText(pTime.toString());
-                        }
-                    }
+                if (pEmpty || pTime == null) {
+                    setText(null);
+                } else {
+                    setText(pTime.toString());
                 }
-        );
+            }
+        });
 
-        this.datePicker.setDayCellFactory(picker ->
-                new javafx.scene.control.DateCell() {
+        // Prevent the manager from selecting dates in the past.
+        datePicker.setDayCellFactory(picker ->
+                new DateCell() {
                     @Override
                     public void updateItem(LocalDate pDate, boolean pEmpty) {
                         super.updateItem(pDate, pEmpty);
 
-                        if (pEmpty || pDate.isBefore(LocalDate.now())) {
-                            setDisable(true);
-                        }
+                        setDisable(
+                                pEmpty || pDate.isBefore(LocalDate.now())
+                        );
                     }
                 }
         );
 
-        this.datePicker.setValue(LocalDate.now());
+        // Set today's date as the default date.
+        datePicker.setValue(LocalDate.now());
+
+        // Load the available times for the selected date.
         updateAvailableTimes();
     }
 
+
     /**
-     * Loads an existing screening into the form for editing.
+     * Loads the information of an existing screening
+     * into the form when the manager chooses to edit it.
      *
-     * @param pScreening the screening to edit
+     * @param pScreening the screening being modified
      */
     public void setScreening(Screening pScreening) {
 
-        if (pScreening == null) {
-            return;
-        }
-
         this.aSelectedScreening = pScreening;
 
-        this.movieComboBox.setValue(pScreening.getMovie());
+        if (pScreening != null) {
 
-        this.datePicker.setValue(
-                pScreening.getScreeningDate().getScreeningDate()
-        );
+            movieComboBox.setValue(pScreening.getMovie());
 
-        updateAvailableTimes();
+            datePicker.setValue(
+                    pScreening.getScreeningDate().getScreeningDate()
+            );
 
-        this.timeComboBox.setValue(
-                pScreening.getStartDateTime().toLocalTime()
-        );
+            updateAvailableTimes();
 
-        this.roomComboBox.getItems().stream()
-                .filter(room -> room.getRoomNumber()
-                        == pScreening.getScreeningRoom().getRoomNumber())
-                .findFirst()
-                .ifPresent(room -> this.roomComboBox.setValue(room));
+            timeComboBox.setValue(
+                    pScreening.getStartDateTime().toLocalTime()
+            );
 
-        this.scheduleScreeningButton.setText("Save Changes");
+            roomComboBox.setValue(
+                    pScreening.getScreeningRoom()
+            );
+        }
     }
 
+
     /**
-     * Updates the available showtimes when the date changes.
+     * Updates the available times when the selected date changes.
      */
     @FXML
     private void handleDateSelection() {
         updateAvailableTimes();
     }
 
+
     /**
-     * Loads possible showtimes according to the selected date.
+     * Generates screening times according to the selected day.
+     *
+     * Weekdays: 3:00 PM to 11:30 PM.
+     * Weekends: 10:00 AM to 11:30 PM.
      */
     private void updateAvailableTimes() {
 
-        this.timeComboBox.getItems().clear();
+        // Get the selected date.
+        LocalDate selectedDate = datePicker.getValue();
 
-        LocalDate selectedDate = this.datePicker.getValue();
+        // Clear previous times before generating new ones.
+        timeComboBox.getItems().clear();
 
         if (selectedDate == null) {
             return;
         }
 
+        // Check whether the selected date is Saturday or Sunday.
+        DayOfWeek day = selectedDate.getDayOfWeek();
+
+        boolean isWeekend =
+                day == DayOfWeek.SATURDAY
+                        || day == DayOfWeek.SUNDAY;
+
+        // Set the opening time according to the selected day.
         LocalTime startTime;
-        LocalTime endTime;
 
-        boolean weekend = selectedDate.getDayOfWeek().getValue() >= 6;
-
-        if (weekend) {
+        if (isWeekend) {
             startTime = LocalTime.of(10, 0);
-            endTime = LocalTime.of(23, 30);
         } else {
             startTime = LocalTime.of(15, 0);
-            endTime = LocalTime.of(23, 30);
         }
 
+        // Set the closing time.
+        LocalTime endTime = LocalTime.of(23, 30);
+
+        // Generate available times every 30 minutes.
         List<LocalTime> availableTimes = new ArrayList<>();
 
         LocalTime currentTime = startTime;
 
         while (!currentTime.isAfter(endTime)) {
+
             availableTimes.add(currentTime);
+
             currentTime = currentTime.plusMinutes(30);
         }
 
-        this.timeComboBox.setItems(
+        // Display the generated times in the ComboBox.
+        timeComboBox.setItems(
                 FXCollections.observableArrayList(availableTimes)
         );
     }
 
+
     /**
-     * Schedules a new screening or updates an existing screening.
+     * Validates the form and creates or updates a screening.
      */
     @FXML
     private void handleScheduleScreening() {
 
-        Movie selectedMovie = this.movieComboBox.getValue();
-        LocalDate selectedDate = this.datePicker.getValue();
-        LocalTime selectedTime = this.timeComboBox.getValue();
-        ScreeningRoom selectedRoom = this.roomComboBox.getValue();
+        // Get the values selected by the manager.
+        Movie selectedMovie = movieComboBox.getValue();
+        LocalDate selectedDate = datePicker.getValue();
+        LocalTime selectedTime = timeComboBox.getValue();
+        ScreeningRoom selectedRoom = roomComboBox.getValue();
 
+        // Make sure all required fields have been completed.
         if (selectedMovie == null
                 || selectedDate == null
                 || selectedTime == null
                 || selectedRoom == null) {
 
-            showError("Please complete all fields before continuing.");
+            showError("Please complete all fields before scheduling.");
             return;
         }
 
+        // Find an existing ScreeningDate for the selected date.
         ScreeningDate targetDate = findScreeningDate(selectedDate);
 
-        boolean newDate = false;
+        boolean isNewDate = false;
 
+        // Create a new ScreeningDate if this date does not exist yet.
         if (targetDate == null) {
-            try {
-                targetDate = new ScreeningDate(selectedDate);
-                newDate = true;
-            } catch (IllegalArgumentException e) {
-                showError(e.getMessage());
-                return;
-            }
+            targetDate = new ScreeningDate(selectedDate);
+            isNewDate = true;
         }
 
-        Screening newScreening;
+        // Create the screening using the selected information.
+        Screening newScreening = new Screening(
+                selectedMovie,
+                targetDate,
+                selectedTime,
+                selectedRoom
+        );
 
-        try {
-            newScreening = new Screening(
-                    selectedMovie,
-                    targetDate,
-                    selectedTime,
-                    selectedRoom
-            );
-        } catch (IllegalArgumentException e) {
-            showError(e.getMessage());
-            return;
-        }
-
+        // Get every screening currently stored in the application.
         List<Screening> existingScreenings = getAllScreenings();
 
-        if (this.aSelectedScreening != null) {
-            existingScreenings.remove(this.aSelectedScreening);
+        // When editing, exclude the original screening from the
+        // availability check so it does not conflict with itself.
+        if (aSelectedScreening != null) {
+            existingScreenings.remove(aSelectedScreening);
         }
 
+        // Check whether the selected room is available.
         if (!selectedRoom.isAvailable(
                 newScreening,
-                existingScreenings)) {
-
+                existingScreenings
+        )) {
             showError(
-                    "This screening room is already booked during that time."
+                    "This room is already occupied during that time. "
+                            + "Please choose another time or room."
             );
             return;
         }
 
-        // Remove the old screening when editing.
-        if (this.aSelectedScreening != null) {
+        // If editing, remove the original screening from its old date.
+        if (aSelectedScreening != null) {
 
             ScreeningDate oldDate =
-                    this.aSelectedScreening.getScreeningDate();
+                    aSelectedScreening.getScreeningDate();
 
-            oldDate.removeScreening(this.aSelectedScreening);
+            oldDate.removeScreening(aSelectedScreening);
 
-            // Keep the date if the replacement screening uses that same date.
+            // Remove the old date from the global list if it is now empty
+            // and the screening was moved to a different date.
             if (oldDate.getScreenings().isEmpty()
                     && !oldDate.getScreeningDate().equals(selectedDate)) {
 
@@ -361,39 +364,36 @@ public class ScheduleScreeningController {
             }
         }
 
-        try {
-
-            if (newDate) {
-                ScreeningDateList.getScreeningDateList()
-                        .addScreeningDate(targetDate);
-            }
-
-            targetDate.addScreening(newScreening);
-
-            showInformation(
-                    this.aSelectedScreening == null
-                            ? "Screening scheduled successfully."
-                            : "Screening updated successfully."
-            );
-
-            openManageScreeningsView();
-
-        } catch (IllegalArgumentException e) {
-
-            showError(e.getMessage());
+        // Register the date globally if it is a new date.
+        if (isNewDate) {
+            ScreeningDateList.getScreeningDateList()
+                    .addScreeningDate(targetDate);
         }
+
+        // Add the new or updated screening to its selected date.
+        targetDate.addScreening(newScreening);
+
+        showInformation(
+                aSelectedScreening == null
+                        ? "Screening scheduled successfully!"
+                        : "Screening updated successfully!"
+        );
+
+        // Return to the Manage Screenings page.
+        openManageScreeningsView();
     }
 
+
     /**
-     * Finds a screening date using its LocalDate value.
+     * Finds an existing ScreeningDate using its LocalDate.
      *
-     * @param pDate the date to find
-     * @return the matching ScreeningDate, or null if not found
+     * @param pDate the date to search for
+     * @return the matching ScreeningDate, or null if it does not exist
      */
     private ScreeningDate findScreeningDate(LocalDate pDate) {
 
-        for (ScreeningDate screeningDate
-                : ScreeningDateList.getScreeningDateList().getScreeningDates()) {
+        for (ScreeningDate screeningDate :
+                ScreeningDateList.getScreeningDateList().getScreeningDates()) {
 
             if (screeningDate.getScreeningDate().equals(pDate)) {
                 return screeningDate;
@@ -403,17 +403,18 @@ public class ScheduleScreeningController {
         return null;
     }
 
+
     /**
-     * Collects all existing screenings from every scheduled date.
+     * Collects all screenings from every registered date.
      *
-     * @return a list containing all screenings
+     * @return a list containing all existing screenings
      */
     private List<Screening> getAllScreenings() {
 
         List<Screening> allScreenings = new ArrayList<>();
 
-        for (ScreeningDate screeningDate
-                : ScreeningDateList.getScreeningDateList().getScreeningDates()) {
+        for (ScreeningDate screeningDate :
+                ScreeningDateList.getScreeningDateList().getScreeningDates()) {
 
             allScreenings.addAll(screeningDate.getScreenings());
         }
@@ -421,20 +422,23 @@ public class ScheduleScreeningController {
         return allScreenings;
     }
 
+
     /**
-     * Returns to the Manage Screenings view.
+     * Returns to the Manage Screenings page.
      */
     @FXML
     private void handleBack() {
         openManageScreeningsView();
     }
 
+
     /**
-     * Opens the Manage Screenings view and restores the selected movie.
+     * Opens the Manage Screenings page and restores the selected movie.
      */
     private void openManageScreeningsView() {
 
         try {
+
             FXMLLoader loader = new FXMLLoader(
                     GrandViewApplication.class.getResource(
                             "managescreenings.fxml"
@@ -443,9 +447,15 @@ public class ScheduleScreeningController {
 
             Parent view = loader.load();
 
-            // Pass the selected movie to the Manage Screenings controller.
-            ManageScreeningsController controller = loader.getController();
-            controller.setMovie(this.movieComboBox.getValue());
+            ManageScreeningsController controller =
+                    loader.getController();
+
+            // Restore the selected movie when returning to the previous page.
+            Movie selectedMovie = movieComboBox.getValue();
+
+            if (selectedMovie != null) {
+                controller.setMovie(selectedMovie);
+            }
 
             Stage stage = (Stage) backButton.getScene().getWindow();
 
@@ -454,11 +464,13 @@ public class ScheduleScreeningController {
             stage.show();
 
         } catch (IOException | NullPointerException e) {
-            showError(
-                    "Unable to return to Manage Screenings."
-            );
+
+            e.printStackTrace();
+
+            showError("Unable to return to the Manage Screenings page.");
         }
     }
+
 
     /**
      * Displays an error message.
@@ -468,10 +480,14 @@ public class ScheduleScreeningController {
     private void showError(String pMessage) {
 
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setHeaderText("Schedule Screening");
+
+        alert.setTitle("GrandView Theatre");
+        alert.setHeaderText("Unable to Complete Action");
         alert.setContentText(pMessage);
+
         alert.showAndWait();
     }
+
 
     /**
      * Displays an information message.
@@ -481,8 +497,11 @@ public class ScheduleScreeningController {
     private void showInformation(String pMessage) {
 
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setHeaderText("Schedule Screening");
+
+        alert.setTitle("GrandView Theatre");
+        alert.setHeaderText("Success");
         alert.setContentText(pMessage);
+
         alert.showAndWait();
     }
 }

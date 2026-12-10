@@ -146,11 +146,11 @@ public class HomeController {
      */
     @FXML
     protected void openMovieDetailsView(Movie pMovie) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("movie-details.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("movie-details-view.fxml"));
         Parent view = fxmlLoader.load();
         MovieDetailsController controller = fxmlLoader.getController();
         controller.setMovieDetails(pMovie, this.aUser);
-        Scene nextScene = new Scene(view, 500, 500);
+        Scene nextScene = new Scene(view, 650, 678);
         Stage nextStage = new Stage();
         nextStage.setScene(nextScene);
         nextStage.setTitle("Movie Details: " + pMovie.getTitle());
@@ -170,7 +170,7 @@ public class HomeController {
     protected void onLogOutButtonClick() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("loginmanager.fxml"));
         Parent view = fxmlLoader.load();
-        Scene nextScene = new Scene(view, 500, 500);
+        Scene nextScene = new Scene(view, 650, 600);
         Stage nextStage = (Stage) this.aMovieListView.getScene().getWindow();
         nextStage.setScene(nextScene);
         nextStage.setTitle("Login");
@@ -187,7 +187,7 @@ public class HomeController {
         if (isManager(aUser)) {
             FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("add-movie.fxml"));
             Parent view = fxmlLoader.load();
-            Scene nextScene = new Scene(view, 500, 500);
+            Scene nextScene = new Scene(view, 650, 600);
             Stage nextStage = new Stage();
             nextStage.setScene(nextScene);
             nextStage.setTitle("Manage Movies");

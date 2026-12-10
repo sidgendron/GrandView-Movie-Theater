@@ -1,6 +1,11 @@
 package org.champlain.prog2.grandviewmovietheater.Helpers;
 import org.champlain.prog2.grandviewmovietheater.Model.*;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.temporal.TemporalAdjusters;
+
 /**
  * The {@code ImportHelper} class is a utility class responsible for
  * constructing and returning a preconfigured movie collection used
@@ -36,7 +41,7 @@ public final class ImportHelper {
      * Creates and returns a {@link MovieList} containing a
      * preconfigured collection of movies.
      *
-     * <p>The initial collection includes four movies from different
+     * <p>The initial collection includes 8 movies from different
      * genres, including action, comedy, and fantasy.</p>
      *
      * <p>The movies are only imported when the movie list is empty,
@@ -212,9 +217,71 @@ public final class ImportHelper {
             );
 
             movieList.addMovie(theHungerGames);
+
+            createScreenings(movieList);
         }
 
         return movieList;
+    }
+
+    private static void createScreenings(MovieList pMovieList) {
+        ScreeningDateList screeningDateList = ScreeningDateList.getScreeningDateList();
+
+        // Make sure the default screenings aren't being duplicated.
+        if (!screeningDateList.getScreeningDates().isEmpty()) {
+            return;
+        }
+
+        ScreeningRoom room1 = new ScreeningRoom(1, 50);
+        ScreeningRoom room2 = new ScreeningRoom(2, 50);
+        ScreeningRoom room3 = new ScreeningRoom(3, 50);
+        ScreeningRoom room4 = new ScreeningRoom(4, 50);
+        ScreeningRoom room5 = new ScreeningRoom(5, 50);
+
+        LocalDate date = LocalDate.now();
+        LocalDate saturday = date.with(TemporalAdjusters.next(DayOfWeek.SATURDAY));
+        LocalDate sunday = saturday.plusDays(1);
+        LocalDate monday = sunday.plusDays(1);
+
+        ScreeningDate saturdayScreenings = new ScreeningDate(saturday);
+        ScreeningDate sundayScreenings = new ScreeningDate(sunday);
+        ScreeningDate mondayScreenings = new ScreeningDate(monday);
+
+        screeningDateList.addScreeningDate(saturdayScreenings);
+        screeningDateList.addScreeningDate(sundayScreenings);
+        screeningDateList.addScreeningDate(mondayScreenings);
+
+        for (int i = 0; i < pMovieList.getMovies().size(); i++) {
+            Movie movie = pMovieList.getMovies().get(i);
+
+            ScreeningRoom room;
+            LocalTime weekendTime;
+            LocalTime weekTime;
+
+            if (i == 0 || i == 4) {
+                room = room1;
+            } else if (i == 1 || i == 5) {
+                room = room2;
+            } else if (i == 2 || i == 6) {
+                room = room3;
+            } else if (i == 3) {
+                room = room4;
+            } else {
+                room = room5;
+            }
+
+            if (i < 4) {
+                weekendTime = LocalTime.of(10, 0);
+                weekTime = LocalTime.of(15, 0);
+            } else {
+                weekendTime = LocalTime.of(13, 0);
+                weekTime = LocalTime.of(18, 0);
+            }
+
+            saturdayScreenings.addScreening(new Screening(movie, saturdayScreenings, weekendTime, room));
+            sundayScreenings.addScreening(new Screening(movie, sundayScreenings, weekendTime, room));
+            mondayScreenings.addScreening(new Screening(movie, mondayScreenings, weekTime, room));
+        }
     }
 }
 

@@ -13,7 +13,7 @@ public class GrandViewApplication extends Application {
     public void start(Stage stage) throws IOException {
         ImportHelper.createMovieList();
         FXMLLoader fxmlLoader = new FXMLLoader(GrandViewApplication.class.getResource("loginmanager.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        Scene scene = new Scene(fxmlLoader.load(), 650, 600);
         stage.setTitle("GrandView Movie Theater");
         stage.setScene(scene);
         stage.show();

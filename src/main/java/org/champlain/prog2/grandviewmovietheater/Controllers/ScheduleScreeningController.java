@@ -28,6 +28,14 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Controls the Schedule Screening view.
+ *
+ * <p>Allows the manager to schedule a new screening or modify
+ * an existing screening by selecting a movie, date, time, and room.</p>
+ *
+ * @author Keren
+ */
 public class ScheduleScreeningController {
 
     // FXML components
@@ -53,11 +61,12 @@ public class ScheduleScreeningController {
     // It remains null when creating a new screening.
     private Screening aSelectedScreening;
 
-
     /**
      * Initializes the scheduling screen.
-     * Loads movies, creates the available rooms,
-     * and configures the date and time selectors.
+     *
+     * <p>Loads the available movies and screening rooms,
+     * configures the ComboBoxes, prevents selecting past dates,
+     * and loads the available times for today's date.</p>
      */
     @FXML
     public void initialize() {
@@ -187,10 +196,11 @@ public class ScheduleScreeningController {
         updateAvailableTimes();
     }
 
-
     /**
-     * Loads the information of an existing screening
-     * into the form when the manager chooses to edit it.
+     * Loads the information of an existing screening into the form.
+     *
+     * <p>Pre-fills the movie, date, time, and room fields when
+     * the manager chooses to edit an existing screening.</p>
      *
      * @param pScreening the screening being modified
      */
@@ -218,7 +228,6 @@ public class ScheduleScreeningController {
         }
     }
 
-
     /**
      * Updates the available times when the selected date changes.
      */
@@ -227,12 +236,13 @@ public class ScheduleScreeningController {
         updateAvailableTimes();
     }
 
-
     /**
      * Generates screening times according to the selected day.
      *
-     * Weekdays: 3:00 PM to 11:30 PM.
-     * Weekends: 10:00 AM to 11:30 PM.
+     * <p>Weekdays: 3:00 PM to 11:30 PM.</p>
+     * <p>Weekends: 10:00 AM to 11:30 PM.</p>
+     *
+     * <p>Available times are generated at 30-minute intervals.</p>
      */
     private void updateAvailableTimes() {
 
@@ -268,13 +278,19 @@ public class ScheduleScreeningController {
         // Generate available times every 30 minutes.
         List<LocalTime> availableTimes = new ArrayList<>();
 
-        LocalTime currentTime = startTime;
+        int startMinutes = startTime.getHour() * 60
+                + startTime.getMinute();
 
-        while (!currentTime.isAfter(endTime)) {
+        int endMinutes = endTime.getHour() * 60
+                + endTime.getMinute();
 
-            availableTimes.add(currentTime);
+        for (int minutes = startMinutes;
+             minutes <= endMinutes;
+             minutes += 30) {
 
-            currentTime = currentTime.plusMinutes(30);
+            availableTimes.add(
+                    LocalTime.of(minutes / 60, minutes % 60)
+            );
         }
 
         // Display the generated times in the ComboBox.
@@ -283,9 +299,12 @@ public class ScheduleScreeningController {
         );
     }
 
-
     /**
      * Validates the form and creates or updates a screening.
+     *
+     * <p>Checks that all required fields are completed and that
+     * the selected room is available before saving the screening.
+     * If editing, the original screening is replaced with the updated one.</p>
      */
     @FXML
     private void handleScheduleScreening() {
@@ -383,7 +402,6 @@ public class ScheduleScreeningController {
         openManageScreeningsView();
     }
 
-
     /**
      * Finds an existing ScreeningDate using its LocalDate.
      *
@@ -403,7 +421,6 @@ public class ScheduleScreeningController {
         return null;
     }
 
-
     /**
      * Collects all screenings from every registered date.
      *
@@ -422,18 +439,22 @@ public class ScheduleScreeningController {
         return allScreenings;
     }
 
-
     /**
      * Returns to the Manage Screenings page.
+     *
+     * <p>Opens the previous view in the current application window.</p>
      */
     @FXML
     private void handleBack() {
         openManageScreeningsView();
     }
 
-
     /**
      * Opens the Manage Screenings page and restores the selected movie.
+     *
+     * <p>Loads the Manage Screenings FXML, retrieves its controller,
+     * and passes the currently selected movie back to it so the
+     * manager can continue managing that movie's screenings.</p>
      */
     private void openManageScreeningsView() {
 
@@ -471,7 +492,6 @@ public class ScheduleScreeningController {
         }
     }
 
-
     /**
      * Displays an error message.
      *
@@ -488,11 +508,10 @@ public class ScheduleScreeningController {
         alert.showAndWait();
     }
 
-
     /**
      * Displays an information message.
      *
-     * @param pMessage the message to display
+     * @param pMessage the information message to display
      */
     private void showInformation(String pMessage) {
 

@@ -110,4 +110,15 @@ public class ScreeningRoom {
 
         return true;
     }
+    
+    /**
+     * Returns a string representation of the screening room.
+     *
+     * @return the room number and its capacity
+     */
+    @Override
+    public String toString() {
+        return "Room " + this.aRoomNumber
+                + " (Capacity: " + this.aCapacity + ")";
+    }
 }

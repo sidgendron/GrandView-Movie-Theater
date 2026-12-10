@@ -12,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
@@ -51,7 +52,10 @@ public class LoginManagerController {
 
     /**
      * Handles the login button.
-     * Authenticates the user and opens the appropriate view.
+     *
+     * <p>Checks the entered email and password, authenticates
+     * the user, and opens the appropriate view according to
+     * the user's account type.</p>
      */
     @FXML
     private void handleLogin() {
@@ -93,6 +97,10 @@ public class LoginManagerController {
 
     /**
      * Opens the manager dashboard after a successful manager login.
+     *
+     * <p>Passes the authenticated manager to the
+     * ManagerDashboardController and replaces the login screen
+     * with the manager dashboard.</p>
      *
      * @param pUser the authenticated manager
      */
@@ -145,6 +153,9 @@ public class LoginManagerController {
     /**
      * Opens the customer home view after a successful customer login.
      *
+     * <p>Passes the authenticated customer to the HomeController
+     * and replaces the login screen with the customer home view.</p>
+     *
      * @param pUser the authenticated customer
      */
     private void openCustomerHome(User pUser) {
@@ -191,12 +202,19 @@ public class LoginManagerController {
     }
 
     /**
-     * Handles the Create an Account button.
-     * Registration navigation will be added later.
+     * Opens the Create Account view in a separate modal window.
+     *
+     * <p>The login window remains open underneath the registration
+     * window. Once the registration window is closed, the user
+     * can return to the login screen and sign in.</p>
+     *
+     * @param event the Create an Account button click event
      */
     @FXML
     private void handleSignUp(ActionEvent event) {
+
         try {
+
             FXMLLoader loader = new FXMLLoader(
                     GrandViewApplication.class.getResource(
                             "create-account-view.fxml"
@@ -205,22 +223,39 @@ public class LoginManagerController {
 
             Parent view = loader.load();
 
-            Stage stage = (Stage) ((Node) event.getSource())
-                    .getScene().getWindow();
-
             // Set the Create Account view dimensions to 650 x 628.
             Scene nextScene = new Scene(view, 650, 628);
 
-            stage.setScene(nextScene);
-            stage.setTitle("GrandView Theatre - Create Account");
-            stage.show();
+            // Create a separate window for the registration page.
+            Stage nextStage = new Stage();
+
+            nextStage.setScene(nextScene);
+            nextStage.setTitle("GrandView Theatre - Create Account");
+
+            // Make the registration window modal.
+            nextStage.initModality(Modality.WINDOW_MODAL);
+
+            // Set the login window as the owner.
+            Stage loginStage = (Stage) ((Node) event.getSource())
+                    .getScene().getWindow();
+
+            nextStage.initOwner(loginStage);
+
+            // Open registration and wait until the window closes.
+            nextStage.showAndWait();
 
         } catch (IOException | NullPointerException e) {
             showError("Unable to open the Create Account page.");
         }
     }
 
+    /**
+     * Displays an error alert with the specified message.
+     *
+     * @param pMessage the error message to display
+     */
     private void showError(String pMessage) {
+
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("GrandView Theatre");
         alert.setHeaderText("Navigation Error");
@@ -229,7 +264,7 @@ public class LoginManagerController {
     }
 
     /**
-     * Closes the application.
+     * Closes the application when the user chooses to exit.
      */
     @FXML
     private void handleExit() {

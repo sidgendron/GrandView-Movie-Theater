@@ -1,9 +1,7 @@
+
 package org.champlain.prog2.grandviewmovietheater.Controllers;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -13,17 +11,16 @@ import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-import org.champlain.prog2.grandviewmovietheater.GrandViewApplication;
 import org.champlain.prog2.grandviewmovietheater.Model.Movie;
 import org.champlain.prog2.grandviewmovietheater.Model.MovieList;
 
 import java.io.File;
-import java.io.IOException;
 
 /**
  * Controls the Add Movie view.
- * This controller allows the manager to enter movie details,
- * choose a poster, and add a new movie to the collection.
+ *
+ * <p>This controller allows the manager to enter movie details,
+ * choose a poster, and add a new movie to the collection.</p>
  *
  * @author Keren
  */
@@ -62,7 +59,10 @@ public class AddMovieController {
     private File selectedImageFile;
 
     /**
-     * Opens a file chooser to select a movie poster.
+     * Opens a file chooser to allow the manager to select
+     * an image to use as the movie poster.
+     *
+     * <p>The selected image is stored and displayed as a preview.</p>
      */
     @FXML
     private void handleChooseImage() {
@@ -93,7 +93,12 @@ public class AddMovieController {
     }
 
     /**
-     * Adds a new movie and its details to the movie collection.
+     * Adds a new movie and its details to the shared movie collection.
+     *
+     * <p>Checks that all required fields are completed, converts the
+     * movie ID and length into integers, and creates a Movie object.
+     * After successfully adding the movie, a confirmation message
+     * is displayed and the Add Movie window closes.</p>
      */
     @FXML
     private void handleAddMovie() {
@@ -112,7 +117,6 @@ public class AddMovieController {
                 || description.isEmpty()
                 || selectedImageFile == null) {
 
-            // In case a field is left out.
             showError(
                     "Please complete all fields and choose a movie poster."
             );
@@ -142,16 +146,13 @@ public class AddMovieController {
             // Add the new movie to the shared movie collection.
             MovieList.getMovieList().addMovie(movie);
 
+            // Show the success message.
             showInformation("Movie added successfully.");
 
-            // Add the new movie to the shared movie collection.
-            MovieList.getMovieList().addMovie(movie);
-
-           // Show the success message.
-            showInformation("Movie added successfully.");
-
-           // Return to the manager dashboard after clicking OK.
-            handleBack();
+            // Close only the Add Movie window.
+            // The Home page will become visible again.
+            Stage stage = (Stage) addMovieButton.getScene().getWindow();
+            stage.close();
 
         } catch (NumberFormatException e) {
             showError(
@@ -163,37 +164,21 @@ public class AddMovieController {
     }
 
     /**
-     * Returns to the manager dashboard.
+     * Closes the Add Movie view and returns to the Home page.
+     *
+     * <p>The Home page remains open underneath this window.</p>
      */
     @FXML
     private void handleBack() {
-
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(
-                    GrandViewApplication.class.getResource(
-                            "managerboard.fxml"
-                    )
-            );
-
-            Parent view = fxmlLoader.load();
-
-            Stage nextStage = (Stage) backButton.getScene().getWindow();
-
-            nextStage.setScene(new Scene(view));
-            nextStage.setTitle(
-                    "GrandView Theatre - Manager Dashboard"
-            );
-            nextStage.show();
-
-        } catch (IOException | NullPointerException e) {
-            showError(
-                    "Unable to return to the manager dashboard."
-            );
-        }
+        Stage stage = (Stage) backButton.getScene().getWindow();
+        stage.close();
     }
 
     /**
-     * Clears all fields in the form.
+     * Clears all fields in the Add Movie form.
+     *
+     * <p>Also removes the selected poster preview and resets
+     * the selected image file.</p>
      */
     private void clearFields() {
 
@@ -211,9 +196,9 @@ public class AddMovieController {
     }
 
     /**
-     * Displays an error message.
+     * Displays an error alert with the specified message.
      *
-     * @param pMessage the error message
+     * @param pMessage the error message to display
      */
     private void showError(String pMessage) {
 
@@ -224,9 +209,9 @@ public class AddMovieController {
     }
 
     /**
-     * Displays a message when a movie is added successfully.
+     * Displays an information alert when a movie is added successfully.
      *
-     * @param pMessage the information message
+     * @param pMessage the information message to display
      */
     private void showInformation(String pMessage) {
 

@@ -63,7 +63,11 @@ public class ManageScreeningsController {
     private Screening aSelectedScreening;
 
     /**
-     * Initializes the view and its selection listeners.
+     * Initializes the Manage Screenings view.
+     *
+     * <p>Configures the date and screening lists and adds selection
+     * listeners to display showtimes and screening details when
+     * the manager selects an item.</p>
      */
     @FXML
     public void initialize() {
@@ -109,6 +113,9 @@ public class ManageScreeningsController {
     /**
      * Receives the movie selected on the previous page.
      *
+     * <p>Stores the selected movie, displays its title, and loads
+     * the dates on which it has scheduled screenings.</p>
+     *
      * @param pMovie the movie selected by the manager
      */
     public void setMovie(Movie pMovie) {
@@ -131,6 +138,10 @@ public class ManageScreeningsController {
 
     /**
      * Loads all dates that contain screenings for the selected movie.
+     *
+     * <p>Searches the shared screening date collection and displays
+     * only the dates that contain at least one screening of the
+     * currently selected movie.</p>
      */
     private void loadScreeningDates() {
 
@@ -170,6 +181,9 @@ public class ManageScreeningsController {
 
     /**
      * Displays the showtimes for the selected movie and date.
+     *
+     * <p>Filters the screenings for the selected date and displays
+     * only those belonging to the currently selected movie.</p>
      */
     private void displayShowtimes() {
 
@@ -198,7 +212,7 @@ public class ManageScreeningsController {
                 FXCollections.observableArrayList(matchingScreenings)
         );
 
-        // Show the time and room number in the list.
+        // Display only the showtime in the list.
         this.timeListView.setCellFactory(listView ->
                 new ListCell<Screening>() {
                     @Override
@@ -214,9 +228,6 @@ public class ManageScreeningsController {
                             setText(
                                     pScreening.getStartDateTime()
                                             .format(DateTimeFormatter.ofPattern("h:mm a"))
-                                            + " - Room "
-                                            + pScreening.getScreeningRoom()
-                                            .getRoomNumber()
                             );
                         }
                     }
@@ -226,6 +237,9 @@ public class ManageScreeningsController {
 
     /**
      * Displays the details of the selected screening.
+     *
+     * <p>Updates the room information and enables the modify
+     * and delete buttons when a screening is selected.</p>
      */
     private void displayScreeningDetails() {
 
@@ -247,6 +261,9 @@ public class ManageScreeningsController {
 
     /**
      * Clears the screening details and disables the action buttons.
+     *
+     * <p>Resets the room information and prevents the manager from
+     * modifying or deleting a screening until one is selected.</p>
      */
     private void clearDetails() {
 
@@ -258,6 +275,9 @@ public class ManageScreeningsController {
 
     /**
      * Opens the Schedule Screening view to edit the selected screening.
+     *
+     * <p>Checks that a screening has been selected before opening
+     * the scheduling form in edit mode.</p>
      */
     @FXML
     private void handleModifyScreening() {
@@ -267,11 +287,18 @@ public class ManageScreeningsController {
             return;
         }
 
-        openScheduleScreeningView(true);
+        openScheduleScreeningView(
+                true,
+                false,
+                this.modifyScreeningButton
+        );
     }
 
     /**
-     * Deletes the selected screening.
+     * Deletes the selected screening after manager confirmation.
+     *
+     * <p>Removes the screening from its date, removes the date itself
+     * if it no longer contains any screenings, and refreshes the lists.</p>
      */
     @FXML
     private void handleDeleteScreening() {
@@ -312,79 +339,75 @@ public class ManageScreeningsController {
 
     /**
      * Opens the Schedule Screening view to add a new screening.
+     *
+     * <p>Opens the scheduling form in add mode without pre-filling
+     * an existing screening.</p>
      */
     @FXML
     private void handleAddScreening() {
-        openScheduleScreeningView(false);
-    }
 
+        openScheduleScreeningView(
+                false,
+                true,
+                this.addScreeningButton
+        );
+    }
 
     /**
      * Opens the Schedule Screening view.
      *
+     * <p>In edit mode, passes the selected screening to the
+     * scheduling controller. In add mode, opens the form without
+     * passing existing screening information.</p>
+     *
      * @param pEditMode true when editing an existing screening
+     * @param pAddMode true when adding a new screening
+     * @param pSourceButton the button that opened the view
      */
-    private void openScheduleScreeningView(boolean pEditMode) {
+    private void openScheduleScreeningView(
+            boolean pEditMode,
+            boolean pAddMode,
+            Button pSourceButton) {
 
         try {
-            System.out.println("1. Add/Edit button clicked.");
 
-            // Locate the Schedule Screening FXML.
-            java.net.URL fxmlLocation =
+            FXMLLoader loader = new FXMLLoader(
                     GrandViewApplication.class.getResource(
                             "scheduleshowtime.fxml"
-                    );
-
-            System.out.println("2. FXML location: " + fxmlLocation);
-
-            if (fxmlLocation == null) {
-                throw new IOException(
-                        "Cannot find scheduleshowtime.fxml. Check its location and filename."
-                );
-            }
-
-            // Load the FXML.
-            FXMLLoader loader = new FXMLLoader(fxmlLocation);
+                    )
+            );
 
             Parent view = loader.load();
 
-            System.out.println("3. Schedule Screening FXML loaded successfully.");
-
-            // Get the Schedule Screening controller.
             ScheduleScreeningController controller = loader.getController();
 
-            // Only pre-fill the form when editing.
             if (pEditMode) {
-                controller.setScreening(aSelectedScreening);
+                controller.setScreening(this.aSelectedScreening);
+            } else if (!pAddMode) {
+                return;
             }
 
-            System.out.println("4. Controller initialized successfully.");
+            Stage stage = (Stage) pSourceButton.getScene().getWindow();
 
-            // Get the current application window.
-            Stage stage = (Stage) addScreeningButton.getScene().getWindow();
-
-            // Display the Schedule Screening page.
             stage.setScene(new Scene(view));
             stage.setTitle("GrandView Theatre - Schedule Screening");
             stage.show();
 
-            System.out.println("5. Schedule Screening page displayed.");
+        }  catch (Exception e) {
+        e.printStackTrace();
+        showError("Unable to open Schedule Screening: "
+                + e.getClass().getSimpleName() + ": " + e.getMessage());
 
-        } catch (Exception e) {
-
-            System.out.println("ERROR WHILE OPENING SCHEDULE SCREENING:");
-
-            e.printStackTrace();
-
-            showError(
-                    "Unable to open Schedule Screening: "
-                            + e.getMessage()
-            );
         }
     }
 
     /**
      * Returns to the Manager Dashboard.
+     *
+     * <p>Loads the Manager Dashboard view and displays it in
+     * the current application window.</p>
+     *
+     * @throws IOException if the Manager Dashboard FXML file cannot be loaded
      */
     @FXML
     private void handleBack() {
@@ -415,7 +438,7 @@ public class ManageScreeningsController {
     /**
      * Displays an error message.
      *
-     * @param pMessage the message to display
+     * @param pMessage the error message to display
      */
     private void showError(String pMessage) {
 
@@ -428,7 +451,7 @@ public class ManageScreeningsController {
     /**
      * Displays an information message.
      *
-     * @param pMessage the message to display
+     * @param pMessage the information message to display
      */
     private void showInformation(String pMessage) {
 

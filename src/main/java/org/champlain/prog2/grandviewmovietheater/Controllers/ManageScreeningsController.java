@@ -318,6 +318,7 @@ public class ManageScreeningsController {
         openScheduleScreeningView(false);
     }
 
+
     /**
      * Opens the Schedule Screening view.
      *
@@ -326,33 +327,58 @@ public class ManageScreeningsController {
     private void openScheduleScreeningView(boolean pEditMode) {
 
         try {
-            FXMLLoader loader = new FXMLLoader(
+            System.out.println("1. Add/Edit button clicked.");
+
+            // Locate the Schedule Screening FXML.
+            java.net.URL fxmlLocation =
                     GrandViewApplication.class.getResource(
                             "scheduleshowtime.fxml"
-                    )
-            );
+                    );
+
+            System.out.println("2. FXML location: " + fxmlLocation);
+
+            if (fxmlLocation == null) {
+                throw new IOException(
+                        "Cannot find scheduleshowtime.fxml. Check its location and filename."
+                );
+            }
+
+            // Load the FXML.
+            FXMLLoader loader = new FXMLLoader(fxmlLocation);
 
             Parent view = loader.load();
 
-            ScheduleScreeningController controller =
-                    loader.getController();
+            System.out.println("3. Schedule Screening FXML loaded successfully.");
 
-            // Pass the selected screening when the manager is editing.
+            // Get the Schedule Screening controller.
+            ScheduleScreeningController controller = loader.getController();
+
+            // Only pre-fill the form when editing.
             if (pEditMode) {
-                controller.setScreening(this.aSelectedScreening);
+                controller.setScreening(aSelectedScreening);
             }
 
-            Stage stage = (Stage) addScreeningButton
-                    .getScene().getWindow();
+            System.out.println("4. Controller initialized successfully.");
 
-            // Display the scheduling page in the current window.
+            // Get the current application window.
+            Stage stage = (Stage) addScreeningButton.getScene().getWindow();
+
+            // Display the Schedule Screening page.
             stage.setScene(new Scene(view));
             stage.setTitle("GrandView Theatre - Schedule Screening");
             stage.show();
 
-        } catch (IOException | NullPointerException e) {
+            System.out.println("5. Schedule Screening page displayed.");
+
+        } catch (Exception e) {
+
+            System.out.println("ERROR WHILE OPENING SCHEDULE SCREENING:");
+
+            e.printStackTrace();
+
             showError(
-                    "Unable to open the Schedule Screening view."
+                    "Unable to open Schedule Screening: "
+                            + e.getMessage()
             );
         }
     }

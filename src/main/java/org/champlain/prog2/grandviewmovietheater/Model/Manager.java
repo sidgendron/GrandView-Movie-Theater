@@ -21,7 +21,7 @@ public class Manager extends User {
      * @param pPassword String value of the password.
      */
     private Manager(int pUserID, String pEmail, String pPassword) {
-        super(pUserID, pEmail, pPassword);
+        super(pUserID, pEmail, pPassword, UserType.MANAGER);
     }
 
     /**

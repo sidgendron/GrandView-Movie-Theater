@@ -144,8 +144,14 @@ public class AddMovieController {
 
             showInformation("Movie added successfully.");
 
-            // Clear the form so another movie can be entered.
-            clearFields();
+            // Add the new movie to the shared movie collection.
+            MovieList.getMovieList().addMovie(movie);
+
+           // Show the success message.
+            showInformation("Movie added successfully.");
+
+           // Return to the manager dashboard after clicking OK.
+            handleBack();
 
         } catch (NumberFormatException e) {
             showError(

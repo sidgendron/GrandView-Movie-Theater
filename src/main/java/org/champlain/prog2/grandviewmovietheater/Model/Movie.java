@@ -225,5 +225,15 @@ public class Movie {
 
         this.aPosterPath = pPosterPath.trim();
     }
+
+    /**
+     * Returns the movie title as its string representation.
+     *
+     * @return the title of the movie
+     */
+    @Override
+    public String toString() {
+        return this.aTitle;
+    }
 }
 

@@ -149,7 +149,7 @@ public class MovieDetailsController {
         this.aUser = pUser;
         managerView(this.aUser);
 
-        Image movieCover = new Image(new File(this.aMovie.getPosterPath()).toURI().toString());
+        Image movieCover = new Image(this.aMovie.getPosterPath());
 
         this.aMovieTitleLabel.setText(this.aMovie.getTitle());
         this.aMovieImageView.setImage(movieCover);
